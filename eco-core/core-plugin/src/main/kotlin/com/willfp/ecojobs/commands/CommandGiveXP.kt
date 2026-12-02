@@ -37,7 +37,7 @@ internal fun CommandBuilder<CommandSender>.giveXPCommand() = subcommand(
 
         val amount = amountArg.toDoubleOrNull()?.takeIf { it.isFinite() && it > 0.0 } ?: fail("invalid-amount")
 
-        player.runOwned {
+        player.runOwned(plugin) {
             player.giveExactJobExperience(job, amount)
 
             replyWithoutPlaceholders(

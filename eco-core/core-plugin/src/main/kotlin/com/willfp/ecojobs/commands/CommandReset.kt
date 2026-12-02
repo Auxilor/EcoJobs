@@ -5,7 +5,6 @@ import com.willfp.ecojobs.api.hasJob
 import com.willfp.ecojobs.api.resetJob
 import com.willfp.ecojobs.jobs.Job
 import com.willfp.ecojobs.jobs.Jobs
-import com.willfp.ecojobs.runOwnedIfOnline
 import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
 import org.bukkit.command.CommandSender
@@ -14,6 +13,7 @@ import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.command.CommandContext
 import wiki.ecohub.data.playerbase.forEachSavedProfile
 import wiki.ecohub.game.entity.player.PlayerUtils
+import wiki.ecohub.game.entity.player.runOwnedIfOnline
 import wiki.ecohub.game.entity.runOwned
 import java.util.logging.Level
 
@@ -57,7 +57,7 @@ internal fun CommandBuilder<CommandSender>.resetCommand() = subcommand(
 
 private fun CommandContext<CommandSender>.resetPlayer(player: Player, jobName: String, allJobs: Boolean) {
     if (allJobs) {
-        player.runOwned {
+        player.runOwned(plugin) {
             resetJobs(player, Jobs.values())
             reply("reset-all-jobs", "player" to PlayerUtils.getSavedDisplayName(player))
         }
@@ -70,7 +70,7 @@ private fun CommandContext<CommandSender>.resetPlayer(player: Player, jobName: S
         fail("doesnt-have-job")
     }
 
-    player.runOwned {
+    player.runOwned(plugin) {
         player.forceLeaveJob(job)
         player.resetJob(job)
 
@@ -86,7 +86,7 @@ private fun CommandContext<CommandSender>.resetAllPlayers(jobs: Collection<Job>,
     forEachSavedProfile(plugin) { uuid ->
         val player = Bukkit.getOfflinePlayer(uuid)
 
-        player.runOwnedIfOnline { resetJobs(player, jobs) }
+        player.runOwnedIfOnline(plugin) { resetJobs(player, jobs) }
     }.thenRun {
         plugin.scheduler.global().run { sender.sendMessage(message) }
     }.exceptionally { error ->

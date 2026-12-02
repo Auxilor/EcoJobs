@@ -3,11 +3,11 @@ package com.willfp.ecojobs.commands
 import com.willfp.ecojobs.api.hasJob
 import com.willfp.ecojobs.api.setJobLevel
 import com.willfp.ecojobs.jobs.Jobs
-import com.willfp.ecojobs.runOwnedIfOnline
 import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.game.entity.player.PlayerUtils
+import wiki.ecohub.game.entity.player.runOwnedIfOnline
 
 internal fun CommandBuilder<CommandSender>.unlockCommand() = subcommand(
     name = "unlock",
@@ -30,7 +30,7 @@ internal fun CommandBuilder<CommandSender>.unlockCommand() = subcommand(
             fail("already-has-job")
         }
 
-        player.runOwnedIfOnline {
+        player.runOwnedIfOnline(plugin) {
             player.setJobLevel(job, 1)
 
             replyWithoutPlaceholders(
