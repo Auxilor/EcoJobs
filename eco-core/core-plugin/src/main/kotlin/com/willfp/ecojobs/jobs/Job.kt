@@ -9,7 +9,6 @@ import com.willfp.ecojobs.api.getJobXP
 import com.willfp.ecojobs.api.getJobXPRequired
 import com.willfp.ecojobs.api.hasJobActive
 import com.willfp.ecojobs.plugin
-import com.willfp.ecojobs.util.LevelInjectable
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
@@ -22,15 +21,16 @@ import wiki.ecohub.core.stdlib.toNiceString
 import wiki.ecohub.data.PersistentDataKey
 import wiki.ecohub.data.PersistentDataKeyType
 import wiki.ecohub.data.cache.EcoCache
-import wiki.ecohub.modules.leaderboards.Leaderboard
-import wiki.ecohub.modules.leaderboards.Leaderboards
-import wiki.ecohub.modules.leaderboards.registerStandardPlaceholders
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.builder.ItemStackBuilder
 import wiki.ecohub.math.NumberUtils
 import wiki.ecohub.math.evaluateExpression
+import wiki.ecohub.modules.leaderboards.Leaderboard
+import wiki.ecohub.modules.leaderboards.Leaderboards
+import wiki.ecohub.modules.leaderboards.registerStandardPlaceholders
 import wiki.ecohub.modules.progression.LevelCurve
 import wiki.ecohub.modules.progression.LevelCurves
+import wiki.ecohub.modules.progression.LevelInjectable
 import wiki.ecohub.modules.progression.ProgressionPlaceholders
 import wiki.ecohub.rules.chain.NormalExecutorFactory
 import wiki.ecohub.rules.condition.ConditionList
