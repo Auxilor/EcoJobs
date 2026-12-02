@@ -11,8 +11,8 @@ import wiki.ecohub.config.category.NativeConfigCategory
 import wiki.ecohub.core.Eco
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.core.registry.Registry
-import wiki.ecohub.data.playerbase.PlayerbaseTally
-import wiki.ecohub.data.playerbase.leaderboard.Leaderboards
+import wiki.ecohub.modules.leaderboards.PlayerbaseTally
+import wiki.ecohub.modules.leaderboards.Leaderboards
 
 object Jobs : NativeConfigCategory("jobs", "job") {
     private val registry = Registry<Job>()
