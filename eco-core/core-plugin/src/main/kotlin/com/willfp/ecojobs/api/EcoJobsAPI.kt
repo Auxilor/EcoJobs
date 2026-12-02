@@ -10,12 +10,12 @@ import com.willfp.ecojobs.api.event.PlayerJobMoneyGainEvent
 import com.willfp.ecojobs.jobs.Job
 import com.willfp.ecojobs.jobs.JobCategory
 import com.willfp.ecojobs.jobs.Jobs
-import com.willfp.ecojobs.jobs.getNumericalPermission
 import com.willfp.ecojobs.jobs.jobExperienceMultiplier
 import com.willfp.ecojobs.plugin
 import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
+import wiki.ecohub.core.platform.highestNumericalPermission
 import wiki.ecohub.data.PersistentDataKey
 import wiki.ecohub.data.PersistentDataKeyType
 import wiki.ecohub.game.entity.player.profile
@@ -41,9 +41,7 @@ internal val activeJobsKey: PersistentDataKey<List<String>> = PersistentDataKey(
  * The job limit.
  */
 val Player.jobLimit: Int
-    get() {
-        return this.getNumericalPermission("ecojobs.limit", plugin.configYml.getDouble("jobs.limit")).toInt()
-    }
+    get() = highestNumericalPermission("ecojobs.limit", plugin.configYml.getDouble("jobs.limit")).toInt()
 
 /**
  * The job limit in [category], or the job limit for jobs with no category when null.
@@ -53,7 +51,7 @@ fun Player.getJobLimit(category: JobCategory?): Int {
         return this.jobLimit
     }
 
-    return this.getNumericalPermission("ecojobs.limit.${category.id}", category.limit.toDouble()).toInt()
+    return this.highestNumericalPermission("ecojobs.limit.${category.id}", category.limit.toDouble()).toInt()
 }
 
 /**
