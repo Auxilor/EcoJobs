@@ -11,11 +11,9 @@ import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.command.CommandContext
-import wiki.ecohub.data.playerbase.forEachSavedProfile
+import wiki.ecohub.data.playerbase.forEachSavedPlayerOwned
 import wiki.ecohub.game.entity.player.PlayerUtils
-import wiki.ecohub.game.entity.player.runOwnedIfOnline
 import wiki.ecohub.game.entity.runOwned
-import java.util.logging.Level
 
 internal fun CommandBuilder<CommandSender>.resetCommand() = subcommand(
     name = "reset",
@@ -83,16 +81,11 @@ private fun CommandContext<CommandSender>.resetPlayer(player: Player, jobName: S
 }
 
 private fun CommandContext<CommandSender>.resetAllPlayers(jobs: Collection<Job>, message: String) {
-    forEachSavedProfile(plugin) { uuid ->
-        val player = Bukkit.getOfflinePlayer(uuid)
-
-        player.runOwnedIfOnline(plugin) { resetJobs(player, jobs) }
-    }.thenRun {
-        plugin.scheduler.global().run { sender.sendMessage(message) }
-    }.exceptionally { error ->
-        plugin.logger.log(Level.SEVERE, "Failed to reset jobs for every player", error)
-        null
-    }
+    forEachSavedPlayerOwned(
+        plugin,
+        "Failed to reset jobs for every player",
+        then = { sender.sendMessage(message) }
+    ) { player -> resetJobs(player, jobs) }
 }
 
 private fun resetJobs(player: OfflinePlayer, jobs: Collection<Job>) {
