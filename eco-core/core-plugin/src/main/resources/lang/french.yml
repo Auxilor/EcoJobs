@@ -98,11 +98,13 @@ configs:
           - ""
           - "&eClique pour rejoindre ce métier !"
       prev-page:
-        name: "&fPage précédente"
-        item-inactive: "gray_dye name:\"&7Page précédente\""
+        name:
+          active: "&fPage précédente"
+          inactive: "&7Page précédente"
       next-page:
-        name: "&fPage suivante"
-        item-inactive: "gray_dye name:\"&7Page suivante\""
+        name:
+          active: "&fPage suivante"
+          inactive: "&7Page suivante"
       close:
         name: "&cFermer"
     level-gui:
@@ -110,8 +112,9 @@ configs:
         prev-page:
           name: "&fPage précédente"
         next-page:
-          name: "&fPage suivante"
-          item-inactive: "gray_dye name:\"&7Page suivante\""
+          name:
+            active: "&fPage suivante"
+            inactive: "&7Page suivante"
         close:
           name: "&cFermer"
         unlocked:
