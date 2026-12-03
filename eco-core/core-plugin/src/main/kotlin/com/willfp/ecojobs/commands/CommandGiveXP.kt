@@ -4,7 +4,6 @@ import com.willfp.ecojobs.api.giveExactJobExperience
 import com.willfp.ecojobs.api.hasJob
 import com.willfp.ecojobs.api.hasJobActive
 import com.willfp.ecojobs.jobs.Jobs
-import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.stdlib.toNiceString
@@ -20,11 +19,10 @@ internal fun CommandBuilder<CommandSender>.giveXPCommand() = subcommand(
     permission = "ecojobs.command.givexp"
 ) {
     executes {
-        val playerName = argument(0, "needs-player")
+        val player = player(0, "needs-player")
         val jobId = argument(1, "needs-job")
         val amountArg = argument(2, "needs-amount")
 
-        val player = Bukkit.getPlayer(playerName) ?: fail("invalid-player")
         val job = Jobs.getByID(jobId) ?: fail("invalid-job")
 
         if (!player.hasJob(job)) {
