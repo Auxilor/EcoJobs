@@ -152,7 +152,7 @@ object JobsGUI {
                 }
         }.formatEco(player, true)
 
-        val icon = gui.getString("player-info.icon").replace("%player%", player.name)
+        val icon = gui.getString("player-info.item").replace("%player%", player.name)
 
         return ItemStackBuilder(playerInfoIcons.get(icon) { Items.lookup(it).getItem() }.clone())
             .setDisplayName(name)

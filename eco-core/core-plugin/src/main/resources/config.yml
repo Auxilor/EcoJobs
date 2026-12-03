@@ -72,7 +72,7 @@ gui:
     enabled: true
 
     # The item to show, as an item lookup. %player% is the player viewing the menu.
-    icon: player_head head:%player%
+    item: player_head head:%player%
 
     name: "&r%player%&f's Jobs:"
 
@@ -247,7 +247,7 @@ level-gui:
 
     close:
       enabled: true
-      material: barrier
+      item: barrier
       name: "&cClose"
       location:
         row: 6
