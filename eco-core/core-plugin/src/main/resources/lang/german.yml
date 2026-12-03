@@ -98,13 +98,11 @@ configs:
           - ""
           - "&eKlicke, um diesem Job beizutreten!"
       prev-page:
-        name:
-          active: "&fVorherige Seite"
-          inactive: "&7Vorherige Seite"
+        name: "&fVorherige Seite"
+        item-inactive: "gray_dye name:\"&7Vorherige Seite\""
       next-page:
-        name:
-          active: "&fNächste Seite"
-          inactive: "&7Nächste Seite"
+        name: "&fNächste Seite"
+        item-inactive: "gray_dye name:\"&7Nächste Seite\""
       close:
         name: "&cSchließen"
     level-gui:
@@ -112,9 +110,8 @@ configs:
         prev-page:
           name: "&fVorherige Seite"
         next-page:
-          name:
-            active: "&fNächste Seite"
-            inactive: "&7Nächste Seite"
+          name: "&fNächste Seite"
+          item-inactive: "gray_dye name:\"&7Nächste Seite\""
         close:
           name: "&cSchließen"
         unlocked:

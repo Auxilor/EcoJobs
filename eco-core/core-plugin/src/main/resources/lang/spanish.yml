@@ -98,13 +98,11 @@ configs:
           - ""
           - "&e¡Haz clic para unirte a este trabajo!"
       prev-page:
-        name:
-          active: "&fPágina anterior"
-          inactive: "&7Página anterior"
+        name: "&fPágina anterior"
+        item-inactive: "gray_dye name:\"&7Página anterior\""
       next-page:
-        name:
-          active: "&fPágina siguiente"
-          inactive: "&7Página siguiente"
+        name: "&fPágina siguiente"
+        item-inactive: "gray_dye name:\"&7Página siguiente\""
       close:
         name: "&cCerrar"
     level-gui:
@@ -112,9 +110,8 @@ configs:
         prev-page:
           name: "&fPágina anterior"
         next-page:
-          name:
-            active: "&fPágina siguiente"
-            inactive: "&7Página siguiente"
+          name: "&fPágina siguiente"
+          item-inactive: "gray_dye name:\"&7Página siguiente\""
         close:
           name: "&cCerrar"
         unlocked:
