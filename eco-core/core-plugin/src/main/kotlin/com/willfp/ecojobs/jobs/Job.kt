@@ -29,10 +29,14 @@ import wiki.ecohub.math.evaluateExpression
 import wiki.ecohub.modules.leaderboards.Leaderboard
 import wiki.ecohub.modules.leaderboards.Leaderboards
 import wiki.ecohub.modules.leaderboards.registerStandardPlaceholders
+import wiki.ecohub.modules.progression.BrokenLevelWarnings
 import wiki.ecohub.modules.progression.LevelCurve
 import wiki.ecohub.modules.progression.LevelCurves
 import wiki.ecohub.modules.progression.LevelInjectable
+import wiki.ecohub.modules.progression.LevelPlaceholders
 import wiki.ecohub.modules.progression.ProgressionPlaceholders
+import wiki.ecohub.modules.progression.formatXpToReach
+import wiki.ecohub.modules.progression.getStringsForLevel
 import wiki.ecohub.rules.chain.NormalExecutorFactory
 import wiki.ecohub.rules.condition.ConditionList
 import wiki.ecohub.rules.condition.Conditions
@@ -46,7 +50,6 @@ import wiki.ecohub.ui.placeholder.type.PlayerStaticPlaceholder
 import wiki.ecohub.ui.placeholder.type.PlayerlessPlaceholder
 import wiki.ecohub.ui.text.formatEco
 import java.util.Objects
-import java.util.concurrent.ConcurrentHashMap
 
 class Job(
     val id: String,
@@ -104,15 +107,8 @@ class Job(
     val maxLevel: Int
         get() = curve.maxLevel
 
-    private val warnedBrokenCurveLevels = ConcurrentHashMap.newKeySet<Int>()
-
-    /**
-     * Log a broken-curve warning once per level, rather than on every XP gain that hits it.
-     */
-    fun warnBrokenCurveOnce(level: Int) {
-        if (warnedBrokenCurveLevels.add(level)) {
-            plugin.logger.warning("Job $id: xp requirement for level $level is not usable - progression stopped there")
-        }
+    val brokenLevelWarnings = BrokenLevelWarnings(plugin.logger) { level ->
+        "Job $id: xp requirement for level $level is not usable - progression stopped there"
     }
 
     val levelGUI = JobLevelGUI(this)
@@ -129,15 +125,7 @@ class Job(
     private val rewardsDescription = EcoCache.builder<Int, List<String>>().build()
     private val levelUpMessages = EcoCache.builder<Int, List<String>>().build()
 
-    private val levelPlaceholders = config.getSubsections("level-placeholders").map { sub ->
-        LevelPlaceholder(
-            sub.getString("id")
-        ) {
-            evaluateExpression(
-                sub.getString("value").replace("%level%", it.toString())
-            ).toNiceString()
-        }
-    }
+    private val levelPlaceholders = LevelPlaceholders(config)
 
     private val jobXpGains = config.getSubsections("xp-gain-methods").mapNotNull {
         Counters.compile(it, ViolationContext(plugin, "Job $id"))
@@ -301,18 +289,7 @@ class Job(
     }
 
     private fun getLevelUpMessages(level: Int, whitespace: Int = 0): List<String> = levelUpMessages.get(level) {
-        var highestConfiguredLevel = 1
-        for (messagesLevel in this.config.getSubsection("level-up-messages").getKeys(false).map { it.toInt() }) {
-            if (messagesLevel > level) {
-                continue
-            }
-
-            if (messagesLevel > highestConfiguredLevel) {
-                highestConfiguredLevel = messagesLevel
-            }
-        }
-
-        this.config.getStrings("level-up-messages.$highestConfiguredLevel").map {
+        this.config.getStringsForLevel("level-up-messages", level).map {
             levelPlaceholders.format(it, level)
         }.map {
             " ".repeat(whitespace) + it
@@ -320,18 +297,7 @@ class Job(
     }
 
     private fun getEffectsDescription(level: Int, whitespace: Int = 0): List<String> = effectsDescription.get(level) {
-        var highestConfiguredLevel = 1
-        for (messagesLevel in this.config.getSubsection("effects-description").getKeys(false).map { it.toInt() }) {
-            if (messagesLevel > level) {
-                continue
-            }
-
-            if (messagesLevel > highestConfiguredLevel) {
-                highestConfiguredLevel = messagesLevel
-            }
-        }
-
-        this.config.getStrings("effects-description.$highestConfiguredLevel").map {
+        this.config.getStringsForLevel("effects-description", level).map {
             levelPlaceholders.format(it, level)
         }.map {
             " ".repeat(whitespace) + it
@@ -339,18 +305,7 @@ class Job(
     }
 
     private fun getRewardsDescription(level: Int, whitespace: Int = 0): List<String> = rewardsDescription.get(level) {
-        var highestConfiguredLevel = 1
-        for (messagesLevel in this.config.getSubsection("rewards-description").getKeys(false).map { it.toInt() }) {
-            if (messagesLevel > level) {
-                continue
-            }
-
-            if (messagesLevel > highestConfiguredLevel) {
-                highestConfiguredLevel = messagesLevel
-            }
-        }
-
-        this.config.getStrings("rewards-description.$highestConfiguredLevel").map {
+        this.config.getStringsForLevel("rewards-description", level).map {
             levelPlaceholders.format(it, level)
         }.map {
             " ".repeat(whitespace) + it
@@ -461,15 +416,7 @@ class Job(
      */
     fun getExpForLevel(level: Int): Double = curve.xpToReach(level)
 
-    fun getFormattedExpForLevel(level: Int): String {
-        val required = getExpForLevel(level)
-        return if (required.isInfinite()) {
-            plugin.langYml.getFormattedString("infinity")
-        } else {
-            required.toNiceString()
-        }
-    }
-
+    fun getFormattedExpForLevel(level: Int): String = curve.formatXpToReach(level, plugin)
 
     override fun getID(): String {
         return this.id
@@ -486,20 +433,6 @@ class Job(
     override fun hashCode(): Int {
         return Objects.hash(this.id)
     }
-}
-
-private class LevelPlaceholder(
-    val id: String, private val function: (Int) -> String
-) {
-    operator fun invoke(level: Int) = function(level)
-}
-
-private fun Collection<LevelPlaceholder>.format(string: String, level: Int): String {
-    var process = string
-    for (placeholder in this) {
-        process = process.replace("%${placeholder.id}%", placeholder(level))
-    }
-    return process
 }
 
 fun OfflinePlayer.getJobLevelObject(job: Job): JobLevel = job.getLevel(this.getJobLevel(job))

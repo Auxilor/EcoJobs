@@ -246,7 +246,7 @@ fun Player.giveExactJobExperience(job: Job, experience: Double) {
     val change = LevelProgression.progress(job.curve, startLevel, this.getJobXP(job), experience)
 
     if (change.stopReason == StopReason.INVALID_REQUIREMENT) {
-        job.warnBrokenCurveOnce(startLevel + 1)
+        job.brokenLevelWarnings.warnOnce(startLevel + 1)
     }
 
     this.setJobXP(job, change.newXp)
