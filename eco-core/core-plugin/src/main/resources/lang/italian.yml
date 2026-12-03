@@ -98,20 +98,23 @@ configs:
           - ""
           - "&eClicca per iniziare questo lavoro!"
       prev-page:
-        item: "arrow name:\"&fPagina precedente\""
-        item-inactive: "gray_dye name:\"&7Pagina precedente\""
+        name:
+          active: "&fPagina precedente"
+          inactive: "&7Pagina precedente"
       next-page:
-        item: "arrow name:\"&fPagina successiva\""
-        item-inactive: "gray_dye name:\"&7Pagina successiva\""
+        name:
+          active: "&fPagina successiva"
+          inactive: "&7Pagina successiva"
       close:
         name: "&cChiudi"
     level-gui:
       progression-slots:
         prev-page:
-          item: "arrow name:\"&fPagina precedente\""
+          name: "&fPagina precedente"
         next-page:
-          item: "arrow name:\"&fPagina successiva\""
-          item-inactive: "gray_dye name:\"&7Pagina successiva\""
+          name:
+            active: "&fPagina successiva"
+            inactive: "&7Pagina successiva"
         close:
           name: "&cChiudi"
         unlocked:

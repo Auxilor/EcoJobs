@@ -98,20 +98,23 @@ configs:
           - ""
           - "&eClique pour rejoindre ce métier !"
       prev-page:
-        item: "arrow name:\"&fPage précédente\""
-        item-inactive: "gray_dye name:\"&7Page précédente\""
+        name:
+          active: "&fPage précédente"
+          inactive: "&7Page précédente"
       next-page:
-        item: "arrow name:\"&fPage suivante\""
-        item-inactive: "gray_dye name:\"&7Page suivante\""
+        name:
+          active: "&fPage suivante"
+          inactive: "&7Page suivante"
       close:
         name: "&cFermer"
     level-gui:
       progression-slots:
         prev-page:
-          item: "arrow name:\"&fPage précédente\""
+          name: "&fPage précédente"
         next-page:
-          item: "arrow name:\"&fPage suivante\""
-          item-inactive: "gray_dye name:\"&7Page suivante\""
+          name:
+            active: "&fPage suivante"
+            inactive: "&7Page suivante"
         close:
           name: "&cFermer"
         unlocked:
