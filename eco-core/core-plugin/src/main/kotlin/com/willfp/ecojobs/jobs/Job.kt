@@ -7,6 +7,7 @@ import com.willfp.ecojobs.api.getJobLimit
 import com.willfp.ecojobs.api.getJobProgress
 import com.willfp.ecojobs.api.getJobXP
 import com.willfp.ecojobs.api.getJobXPRequired
+import com.willfp.ecojobs.api.giveJobExperience
 import com.willfp.ecojobs.api.hasJobActive
 import com.willfp.ecojobs.plugin
 import org.bukkit.OfflinePlayer
@@ -280,7 +281,14 @@ class Job(
     }
 
     override fun onRegister() {
-        jobXpGains.forEach { it.bind(JobXPAccumulator(this)) }
+        val accumulator = JobLevelling.xpAccumulator(
+            plugin,
+            afkConfigKey = "jobs.prevent-levelling-while-afk",
+            ignoreCreative = true,
+            canGain = { player -> player.hasJobActive(this) }
+        ) { player, xp -> player.giveJobExperience(this, xp) }
+
+        jobXpGains.forEach { it.bind(accumulator) }
     }
 
     override fun onRemove() {

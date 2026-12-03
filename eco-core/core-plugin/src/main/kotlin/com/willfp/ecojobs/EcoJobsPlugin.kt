@@ -8,22 +8,17 @@ import com.willfp.ecojobs.api.jobLimit
 import com.willfp.ecojobs.commands.ecoJobsCommand
 import com.willfp.ecojobs.commands.jobsCommand
 import com.willfp.ecojobs.jobs.JobCategories
-import com.willfp.ecojobs.jobs.JobLevelListener
+import com.willfp.ecojobs.jobs.JobLevelling
 import com.willfp.ecojobs.jobs.Jobs
 import com.willfp.ecojobs.jobs.JobsGUI
 import com.willfp.ecojobs.jobs.PriceHandler
 import com.willfp.ecojobs.jobs.ResetOnQuitListener
 import com.willfp.ecojobs.libreforge.ConditionHasActiveJob
-import com.willfp.ecojobs.libreforge.ConditionHasJobLevel
 import com.willfp.ecojobs.libreforge.EffectGiveJobMoney
-import com.willfp.ecojobs.libreforge.EffectGiveJobXp
 import com.willfp.ecojobs.libreforge.EffectJobMoneyMultiplier
-import com.willfp.ecojobs.libreforge.EffectJobXpMultiplier
 import com.willfp.ecojobs.libreforge.FilterJob
-import com.willfp.ecojobs.libreforge.TriggerGainJobXp
 import com.willfp.ecojobs.libreforge.TriggerJoinJob
 import com.willfp.ecojobs.libreforge.TriggerLeaveJob
-import com.willfp.ecojobs.libreforge.TriggerLevelUpJob
 import org.bukkit.entity.Player
 import org.bukkit.event.Listener
 import wiki.ecohub.config.category.NativeConfigCategory
@@ -63,14 +58,14 @@ class EcoJobsPlugin : EcoPlugin() {
     }
 
     override fun handleEnable() {
-        Conditions.register(ConditionHasJobLevel)
         Conditions.register(ConditionHasActiveJob)
-        Effects.register(EffectJobXpMultiplier)
         Effects.register(EffectJobMoneyMultiplier)
-        Effects.register(EffectGiveJobXp)
         Effects.register(EffectGiveJobMoney)
-        Triggers.register(TriggerGainJobXp)
-        Triggers.register(TriggerLevelUpJob)
+
+        JobLevelling.register(this)
+        JobLevelling.announceLevelUps(this, { it.levelUpEffects }) { lines, player, job, level ->
+            job.injectPlaceholdersInto(lines, player, forceLevel = level)
+        }
         Triggers.register(TriggerJoinJob)
         Triggers.register(TriggerLeaveJob)
         Filters.register(FilterJob)
@@ -144,7 +139,6 @@ class EcoJobsPlugin : EcoPlugin() {
 
     override fun loadListeners(): List<Listener> {
         return listOf(
-            JobLevelListener,
             ResetOnQuitListener,
             PriceHandler
         )
