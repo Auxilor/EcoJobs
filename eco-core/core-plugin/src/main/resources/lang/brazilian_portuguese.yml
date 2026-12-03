@@ -1,0 +1,162 @@
+# Brazilian Portuguese text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#964B00&lEcoJobs&r &8» &r"
+  no-permission: "&cVocê não tem permissão para fazer isso!"
+  not-player: "&cEste comando só pode ser usado por um jogador"
+  invalid-command: "&cSubcomando desconhecido!"
+  reloaded: "Recarregado em %time%ms! %count% profissões carregadas."
+
+  needs-player: "&cVocê precisa informar um jogador!"
+  gave-xp: "&fVocê deu &a%xp% &fde XP para a profissão %job%&f de %player%&f!"
+  reset-xp: "&fVocê redefiniu o XP de %player%&f em %job%&f!"
+  reset-all-players: "&fVocê redefiniu o XP de todos os jogadores em %job%&f!"
+  reset-all-jobs: "&fVocê redefiniu o XP de %player%&f em todas as profissões!"
+  reset-all-players-all-jobs: "&fVocê redefiniu o XP de todos os jogadores em todas as profissões!"
+  needs-job: "&cVocê precisa informar uma profissão!"
+  need-amount: "&cVocê precisa informar uma quantidade!"
+  invalid-player: "&cJogador inválido!"
+  invalid-job: "&cProfissão inválida!"
+  already-has-job: "&cO jogador já tem esta profissão!"
+  doesnt-have-job: "&cO jogador não tem esta profissão!"
+  player-not-in-job: "&cO jogador não está nesta profissão!"
+  unlocked-job: "&fProfissão %job%&f desbloqueada para %player%!"
+  cannot-spawn-job: "&cVocê já desbloqueou esta profissão!"
+  invalid-amount: "&cQuantidade inválida!"
+  no-job: "&cVocê não tem uma profissão!"
+  joined-job: "&fVocê entrou na profissão %job%&f!"
+  left-job: "&fVocê saiu da profissão %job%&f!"
+  job-already-joined: "&cVocê já tem esta profissão!"
+  cannot-join-job: "&cVocê já está em profissões demais, saia de uma!"
+  cant-leave-job: "&cVocê não pode sair da profissão %job%&f!"
+  dont-have-job: "&cVocê não desbloqueou esta profissão!"
+  not-in-job: "&cVocê não está nesta profissão!"
+
+menu:
+  title: "Profissões"
+
+infinity: "∞"
+
+top-line-format: "%rank%. %player% - %level%"
+top:
+  empty-position: "&cN/D"
+  format:
+    - "---- Ranking de Profissões ----"
+    - "%lines%"
+
+configs:
+  config:
+    gui:
+      title: "Profissões &7(&f%page%&7/&f%max_page%&7)"
+      player-info:
+        name: "&fProfissões de &r%player%&f:"
+        no-jobs:
+          - ""
+          - "&cNo momento você não tem nenhuma profissão ativa"
+          - "&fEscolha uma das opções abaixo!"
+          - ""
+          - "&fVocê pode ter até &a%ecojobs_limit% &fprofissões ao mesmo tempo!"
+          - ""
+        has-jobs:
+          - ""
+          - "%jobs%"
+          - ""
+          - "&fVagas de profissão em uso: &a%ecojobs_in_jobs%&8/&a%ecojobs_limit%"
+        job-line:
+          - " %job% &fNv. &a%level%"
+      job-icon:
+        name: "%job% &fNv. &a%level%"
+        lore:
+          - "%description%"
+          - "&f"
+          - "&fRecompensas da profissão:"
+          - "%effects%"
+          - ""
+          - "&fProgresso:"
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        active-lore:
+          - ""
+          - "&eClique para ver a progressão de níveis!"
+          - "&eClique com o botão direito para sair desta profissão!"
+        too-many-jobs-lore:
+          - ""
+          - "&cVocê já tem profissões demais!"
+        join-lore:
+          - ""
+          - "&eClique para entrar nesta profissão!"
+      prev-page:
+        item: "arrow name:\"&fPágina anterior\""
+        item-inactive: "gray_dye name:\"&7Página anterior\""
+      next-page:
+        item: "arrow name:\"&fPróxima página\""
+        item-inactive: "gray_dye name:\"&7Próxima página\""
+      close:
+        name: "&cFechar"
+    level-gui:
+      progression-slots:
+        prev-page:
+          item: "arrow name:\"&fPágina anterior\""
+        next-page:
+          item: "arrow name:\"&fPróxima página\""
+          item-inactive: "gray_dye name:\"&7Próxima página\""
+        close:
+          name: "&cFechar"
+        unlocked:
+          name: "%job% &fNv. &a%level%"
+          lore:
+            - "&f"
+            - "&fRecompensas:"
+            - "%rewards%"
+            - "&f"
+            - "&aDESBLOQUEADO"
+        in-progress:
+          name: "%job% &fNv. &a%level%"
+          lore:
+            - "&f"
+            - "&fRecompensas:"
+            - "%rewards%"
+            - "&f"
+            - "&fProgresso:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        locked:
+          name: "%job% &fNv. &a%level%"
+          lore:
+            - "&f"
+            - "&fRecompensas:"
+            - "%rewards%"
+    leave-gui:
+      title: "Confirmar saída de %job%"
+      cancel:
+        name: "&eCancelar"
+        lore:
+          - ""
+          - "&fVoltar ao menu de profissões"
+      confirm:
+        name: "&cSair de %job%"
+        lore:
+          - ""
+          - "&cTem certeza?"
+          - "%leave_lore%"
+    level-up:
+      message:
+        message:
+          - "&f"
+          - " &#964B00Você subiu %job%&#964B00 para o &eNível %level%&#964B00!"
+          - "&f"
+          - " &#964B00&lRECOMPENSAS:"
+          - " %level_up_messages%"
+          - "&f"
