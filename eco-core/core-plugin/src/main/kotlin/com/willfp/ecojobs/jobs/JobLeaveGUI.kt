@@ -6,6 +6,7 @@ import com.willfp.ecojobs.plugin
 import org.bukkit.entity.Player
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.builder.ItemStackBuilder
+import wiki.ecohub.modules.menus.getGUIRows
 import wiki.ecohub.modules.menus.getSlotLocations
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.onLeftClick
@@ -16,7 +17,7 @@ import wiki.ecohub.ui.text.formatEco
 class JobLeaveGUI(
     job: Job
 ) {
-    private val menu = menu(plugin.configYml.getInt("leave-gui.rows")) {
+    private val menu = menu(plugin.configYml.getGUIRows("leave-gui")) {
         setTitle(
             (job.title ?: plugin.configYml.getString("leave-gui.title"))
                 .replace("%job%", job.name)

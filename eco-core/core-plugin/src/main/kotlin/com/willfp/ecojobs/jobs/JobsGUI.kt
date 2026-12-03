@@ -19,6 +19,7 @@ import wiki.ecohub.modules.menus.addCustomSlots
 import wiki.ecohub.modules.menus.addPageChanger
 import wiki.ecohub.modules.menus.component.addComponent
 import wiki.ecohub.modules.menus.component.closeButton
+import wiki.ecohub.modules.menus.getGUIRows
 import wiki.ecohub.modules.menus.getSlotLocations
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
@@ -65,7 +66,7 @@ object JobsGUI {
 
         val pageChangeSound = PlayableSound.create(gui.getSubsection("page-change-sound"))
 
-        return menu(gui.getInt("rows")) {
+        return menu(gui.getGUIRows()) {
             setTitle(gui.getString("title").formatEco())
 
             setMask(gui)
