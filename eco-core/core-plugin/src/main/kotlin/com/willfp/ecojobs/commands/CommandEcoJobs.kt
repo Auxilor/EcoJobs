@@ -1,25 +1,16 @@
 package com.willfp.ecojobs.commands
 
-import com.willfp.eco.core.command.impl.PluginCommand
-import com.willfp.ecojobs.plugin
-import org.bukkit.command.CommandSender
+import wiki.ecohub.core.command.command
+import wiki.ecohub.core.command.reloadSubcommand
+import wiki.ecohub.core.plugin.EcoPlugin
 
-object CommandEcoJobs : PluginCommand(
-    plugin,
-    "ecojobs",
-    "ecojobs.command.ecojobs",
-    false
-) {
-    init {
-        this.addSubcommand(CommandReload)
-            .addSubcommand(CommandUnlock)
-            .addSubcommand(CommandGiveXP)
-            .addSubcommand(CommandReset)
-    }
-
-    override fun onExecute(sender: CommandSender, args: List<String>) {
-        sender.sendMessage(
-            plugin.langYml.getMessage("invalid-command")
+internal fun EcoPlugin.ecoJobsCommand(services: CommandServices) =
+    command(name = "ecojobs", permission = "ecojobs.command.ecojobs") {
+        reloadSubcommand(
+            "ecojobs.command.reload",
+            "count" to { services.jobs.getJobs().size }
         )
+        unlockCommand(services)
+        giveXPCommand(services)
+        resetCommand(services)
     }
-}

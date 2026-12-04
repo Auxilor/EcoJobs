@@ -1,0 +1,165 @@
+# German text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#964B00&lEcoJobs&r &8» &r"
+  no-permission: "&cDazu hast du keine Berechtigung!"
+  not-player: "&cDieser Befehl kann nur von einem Spieler ausgeführt werden"
+  invalid-command: "&cUnbekannter Unterbefehl!"
+  reloaded: "In %time%ms neu geladen! %count% Jobs geladen."
+
+  needs-player: "&cDu musst einen Spieler angeben!"
+  gave-xp: "&fDu hast %player%&f &a%xp% &fXP im Job %job%&f gegeben!"
+  reset-xp: "&fDu hast die XP von %player%&f im Job %job%&f zurückgesetzt!"
+  reset-all-players: "&fDu hast die XP aller Spieler im Job %job%&f zurückgesetzt!"
+  reset-all-jobs: "&fDu hast die XP von %player%&f in allen Jobs zurückgesetzt!"
+  reset-all-players-all-jobs: "&fDu hast die XP aller Spieler in allen Jobs zurückgesetzt!"
+  needs-job: "&cDu musst einen Job angeben!"
+  need-amount: "&cDu musst eine Anzahl angeben!"
+  invalid-player: "&cUngültiger Spieler!"
+  invalid-job: "&cUngültiger Job!"
+  already-has-job: "&cDer Spieler hat diesen Job bereits!"
+  doesnt-have-job: "&cDer Spieler hat diesen Job nicht!"
+  player-not-in-job: "&cDer Spieler ist nicht in diesem Job!"
+  unlocked-job: "&fJob %job%&f für %player% erfolgreich freigeschaltet!"
+  cannot-spawn-job: "&cDu hast diesen Job bereits freigeschaltet!"
+  invalid-amount: "&cUngültige Anzahl!"
+  no-job: "&cDu hast keinen Job!"
+  joined-job: "&fDu bist dem Job %job%&f beigetreten!"
+  left-job: "&fDu hast den Job %job%&f verlassen!"
+  job-already-joined: "&cDu hast diesen Job bereits!"
+  cannot-join-job: "&cDu hast schon zu viele Jobs, verlasse bitte einen!"
+  cant-leave-job: "&cDu kannst den Job %job%&f nicht verlassen!"
+  dont-have-job: "&cDu hast diesen Job nicht freigeschaltet!"
+  not-in-job: "&cDu bist nicht in diesem Job!"
+
+menu:
+  title: "Jobs"
+
+infinity: "∞"
+
+top-line-format: "%rank%. %player% - %level%"
+top:
+  empty-position: "&ck. A."
+  format:
+    - "---- Jobs-Bestenliste ----"
+    - "%lines%"
+
+configs:
+  config:
+    gui:
+      title: "Jobs &7(&f%page%&7/&f%max_page%&7)"
+      player-info:
+        name: "&fJobs von &r%player%&f:"
+        no-jobs:
+          - ""
+          - "&cDu hast gerade keinen aktiven Job"
+          - "&fWähle unten einen aus!"
+          - ""
+          - "&fDu kannst bis zu &a%ecojobs_limit% &fJobs gleichzeitig haben!"
+          - ""
+        has-jobs:
+          - ""
+          - "%jobs%"
+          - ""
+          - "&fBelegte Job-Plätze: &a%ecojobs_in_jobs%&8/&a%ecojobs_limit%"
+        job-line:
+          - " %job% &fStufe &a%level%"
+      job-icon:
+        name: "%job% &fStufe &a%level%"
+        lore:
+          - "%description%"
+          - "&f"
+          - "&fJob-Belohnungen:"
+          - "%effects%"
+          - ""
+          - "&fFortschritt:"
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        active-lore:
+          - ""
+          - "&eKlicke, um den Stufenfortschritt zu sehen!"
+          - "&eRechtsklick, um diesen Job zu verlassen!"
+        too-many-jobs-lore:
+          - ""
+          - "&cDu hast bereits zu viele Jobs!"
+        join-lore:
+          - ""
+          - "&eKlicke, um diesem Job beizutreten!"
+      prev-page:
+        name:
+          active: "&fVorherige Seite"
+          inactive: "&7Vorherige Seite"
+      next-page:
+        name:
+          active: "&fNächste Seite"
+          inactive: "&7Nächste Seite"
+      close:
+        name: "&cSchließen"
+    level-gui:
+      progression-slots:
+        prev-page:
+          name: "&fVorherige Seite"
+        next-page:
+          name:
+            active: "&fNächste Seite"
+            inactive: "&7Nächste Seite"
+        close:
+          name: "&cSchließen"
+        unlocked:
+          name: "%job% &fStufe &a%level%"
+          lore:
+            - "&f"
+            - "&fBelohnungen:"
+            - "%rewards%"
+            - "&f"
+            - "&aFREIGESCHALTET"
+        in-progress:
+          name: "%job% &fStufe &a%level%"
+          lore:
+            - "&f"
+            - "&fBelohnungen:"
+            - "%rewards%"
+            - "&f"
+            - "&fFortschritt:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        locked:
+          name: "%job% &fStufe &a%level%"
+          lore:
+            - "&f"
+            - "&fBelohnungen:"
+            - "%rewards%"
+    leave-gui:
+      title: "Verlassen von %job% bestätigen"
+      cancel:
+        name: "&eAbbrechen"
+        lore:
+          - ""
+          - "&fZurück zum Jobs-Menü"
+      confirm:
+        name: "&cVerlasse %job%"
+        lore:
+          - ""
+          - "&cBist du sicher?"
+          - "%leave_lore%"
+    level-up:
+      message:
+        message:
+          - "&f"
+          - " &#964B00Du hast %job%&#964B00 auf &eStufe %level%&#964B00 gebracht!"
+          - "&f"
+          - " &#964B00&lBELOHNUNGEN:"
+          - " %level_up_messages%"
+          - "&f"

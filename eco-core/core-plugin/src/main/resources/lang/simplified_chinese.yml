@@ -1,0 +1,165 @@
+# Simplified Chinese text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#964B00&lEcoJobs&r &8» &r"
+  no-permission: "&c你没有权限执行此操作！"
+  not-player: "&c此命令只能由玩家执行"
+  invalid-command: "&c未知的子命令！"
+  reloaded: "重载完成，耗时 %time%ms！已加载 %count% 个职业。"
+
+  needs-player: "&c你必须指定一名玩家！"
+  gave-xp: "&f你已为 %player%&f 的 %job%&f 职业给予 &a%xp% &f经验！"
+  reset-xp: "&f你已重置 %player%&f 的 %job%&f 经验！"
+  reset-all-players: "&f你已重置所有玩家的 %job%&f 经验！"
+  reset-all-jobs: "&f你已重置 %player%&f 所有职业的经验！"
+  reset-all-players-all-jobs: "&f你已重置所有玩家所有职业的经验！"
+  needs-job: "&c你必须指定一个职业！"
+  need-amount: "&c你必须指定一个数量！"
+  invalid-player: "&c无效的玩家！"
+  invalid-job: "&c无效的职业！"
+  already-has-job: "&c该玩家已拥有此职业！"
+  doesnt-have-job: "&c该玩家没有此职业！"
+  player-not-in-job: "&c该玩家不在此职业中！"
+  unlocked-job: "&f已成功为 %player% 解锁 %job%&f 职业！"
+  cannot-spawn-job: "&c你已经解锁了此职业！"
+  invalid-amount: "&c无效的数量！"
+  no-job: "&c你没有职业！"
+  joined-job: "&f你已加入 %job%&f 职业！"
+  left-job: "&f你已离开 %job%&f 职业！"
+  job-already-joined: "&c你已经拥有此职业！"
+  cannot-join-job: "&c你的职业已经太多了，请先离开一个！"
+  cant-leave-job: "&c你无法离开 %job%&f 职业！"
+  dont-have-job: "&c你还没有解锁此职业！"
+  not-in-job: "&c你不在此职业中！"
+
+menu:
+  title: "职业"
+
+infinity: "∞"
+
+top-line-format: "%rank%. %player% - %level%"
+top:
+  empty-position: "&c暂无"
+  format:
+    - "---- 职业排行榜 ----"
+    - "%lines%"
+
+configs:
+  config:
+    gui:
+      title: "职业 &7(&f%page%&7/&f%max_page%&7)"
+      player-info:
+        name: "&r%player%&f 的职业："
+        no-jobs:
+          - ""
+          - "&c你当前没有任何职业"
+          - "&f从下方选择一个吧！"
+          - ""
+          - "&f你最多可以同时拥有 &a%ecojobs_limit% &f个职业！"
+          - ""
+        has-jobs:
+          - ""
+          - "%jobs%"
+          - ""
+          - "&f已用职业栏位：&a%ecojobs_in_jobs%&8/&a%ecojobs_limit%"
+        job-line:
+          - " %job% &f等级 &a%level%"
+      job-icon:
+        name: "%job% &f等级 &a%level%"
+        lore:
+          - "%description%"
+          - "&f"
+          - "&f职业奖励："
+          - "%effects%"
+          - ""
+          - "&f进度："
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        active-lore:
+          - ""
+          - "&e点击查看等级进度！"
+          - "&e右键点击离开此职业！"
+        too-many-jobs-lore:
+          - ""
+          - "&c你的职业已经太多了！"
+        join-lore:
+          - ""
+          - "&e点击加入此职业！"
+      prev-page:
+        name:
+          active: "&f上一页"
+          inactive: "&7上一页"
+      next-page:
+        name:
+          active: "&f下一页"
+          inactive: "&7下一页"
+      close:
+        name: "&c关闭"
+    level-gui:
+      progression-slots:
+        prev-page:
+          name: "&f上一页"
+        next-page:
+          name:
+            active: "&f下一页"
+            inactive: "&7下一页"
+        close:
+          name: "&c关闭"
+        unlocked:
+          name: "%job% &f等级 &a%level%"
+          lore:
+            - "&f"
+            - "&f奖励："
+            - "%rewards%"
+            - "&f"
+            - "&a已解锁"
+        in-progress:
+          name: "%job% &f等级 &a%level%"
+          lore:
+            - "&f"
+            - "&f奖励："
+            - "%rewards%"
+            - "&f"
+            - "&f进度："
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        locked:
+          name: "%job% &f等级 &a%level%"
+          lore:
+            - "&f"
+            - "&f奖励："
+            - "%rewards%"
+    leave-gui:
+      title: "确认离开 %job%"
+      cancel:
+        name: "&e取消"
+        lore:
+          - ""
+          - "&f返回职业菜单"
+      confirm:
+        name: "&c离开 %job%"
+        lore:
+          - ""
+          - "&c你确定吗？"
+          - "%leave_lore%"
+    level-up:
+      message:
+        message:
+          - "&f"
+          - " &#964B00你的 %job%&#964B00 已升至 &e%level% 级&#964B00！"
+          - "&f"
+          - " &#964B00&l奖励："
+          - " %level_up_messages%"
+          - "&f"
