@@ -1,5 +1,6 @@
 package com.willfp.ecojobs.jobs.ui
 
+import com.willfp.ecojobs.api.menu.JobMenusManager
 import com.willfp.ecojobs.categories.service.JobCategory
 import com.willfp.ecojobs.jobs.model.JobArea
 import com.willfp.ecojobs.jobs.service.Job
@@ -31,7 +32,7 @@ class JobsMenus(
     private val membership: MembershipService,
     private val icons: JobIcons,
     private val playerInfo: PlayerInfoIcon,
-    private val navigation: JobNavigation
+    private val navigation: JobMenusManager
 ) {
     @Volatile
     private var main: Menu? = null

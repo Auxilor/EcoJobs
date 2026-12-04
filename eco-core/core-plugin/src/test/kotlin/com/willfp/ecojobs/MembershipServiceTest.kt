@@ -2,6 +2,7 @@ package com.willfp.ecojobs
 
 import com.willfp.ecojobs.api.event.PlayerJobJoinEvent
 import com.willfp.ecojobs.api.event.PlayerJobLeaveEvent
+import com.willfp.ecojobs.api.event.PlayerJobUnlockEvent
 import com.willfp.ecojobs.jobs.service.Job
 import com.willfp.ecojobs.jobs.service.MembershipService
 import io.mockk.mockk
@@ -142,5 +143,29 @@ class MembershipServiceTest {
     @Test
     fun `limit comes from the resolver`() {
         assertEquals(3, membership(limit = 3).limit(player, "craft"))
+    }
+
+    @Test
+    fun `unlock fires and saves level 1`() {
+        val events = RecordingEvents()
+
+        assertTrue(membership(events).unlock(player, miner))
+        assertEquals(1, fake.levels[miner.keys])
+        assertEquals(1, events.fired.count { it is PlayerJobUnlockEvent })
+    }
+
+    @Test
+    fun `unlocking twice is refused`() {
+        val events = RecordingEvents()
+        unlock(miner)
+
+        assertFalse(membership(events).unlock(player, miner))
+        assertTrue(events.fired.isEmpty())
+    }
+
+    @Test
+    fun `cancelled unlock stays locked`() {
+        assertFalse(membership(RecordingEvents { it is PlayerJobUnlockEvent }).unlock(player, miner))
+        assertEquals(null, fake.levels[miner.keys])
     }
 }

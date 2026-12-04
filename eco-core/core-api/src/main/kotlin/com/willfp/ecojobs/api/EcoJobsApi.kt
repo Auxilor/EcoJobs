@@ -1,11 +1,31 @@
 package com.willfp.ecojobs.api
 
+import com.willfp.ecojobs.api.category.JobCategoriesManager
 import com.willfp.ecojobs.api.job.JobsManager
+import com.willfp.ecojobs.api.leaderboard.JobLeaderboardsManager
+import com.willfp.ecojobs.api.membership.JobMembershipManager
+import com.willfp.ecojobs.api.menu.JobMenusManager
+import com.willfp.ecojobs.api.progress.JobProgressManager
 import org.bukkit.Bukkit
 
 interface EcoJobsApi {
     /** Every job. */
     val jobs: JobsManager
+
+    /** Every job category. */
+    val categories: JobCategoriesManager
+
+    /** Which jobs players have unlocked and joined: `/jobs join`, `/jobs leave` and `/ecojobs unlock`. */
+    val membership: JobMembershipManager
+
+    /** Players' levels, XP and pay in jobs: `/ecojobs givexp` and `/ecojobs reset`. */
+    val progress: JobProgressManager
+
+    /** Each job's level leaderboard: `/jobs top`. */
+    val leaderboards: JobLeaderboardsManager
+
+    /** Opening the job menus: `/jobs` and each category's command. */
+    val menus: JobMenusManager
 
     companion object {
         @JvmStatic

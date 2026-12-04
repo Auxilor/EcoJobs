@@ -3,6 +3,7 @@ package com.willfp.ecojobs
 import com.willfp.ecojobs.jobs.service.LeaderboardService
 import io.mockk.every
 import io.mockk.mockk
+import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -10,6 +11,7 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
 import wiki.ecohub.modules.leaderboards.Leaderboard
+import wiki.ecohub.modules.leaderboards.LeaderboardEntry
 import wiki.ecohub.modules.leaderboards.PlayerbaseTally
 import java.util.UUID
 
@@ -23,8 +25,8 @@ class LeaderboardServiceTest {
         val leaderboards = LeaderboardService { true }
 
         assertNull(leaderboards.boardOf(miner))
-        assertNull(leaderboards.position(player, miner))
-        assertEquals(0, leaderboards.totalPlayers(miner))
+        assertNull(leaderboards.getPosition(player, miner))
+        assertEquals(0, leaderboards.getTotalPlayers(miner))
     }
 
     @Test
@@ -36,8 +38,25 @@ class LeaderboardServiceTest {
         leaderboards.replace(mapOf("miner" to board), tally)
 
         assertSame(board, leaderboards.boardOf(miner))
-        assertEquals(3, leaderboards.position(player, miner))
-        assertEquals(7, leaderboards.totalPlayers(miner))
+        assertEquals(3, leaderboards.getPosition(player, miner))
+        assertEquals(7, leaderboards.getTotalPlayers(miner))
+    }
+
+    @Test
+    fun `top reads the board entry`() {
+        val top = mockk<OfflinePlayer>()
+        val entry = mockk<LeaderboardEntry> { every { player } returns top }
+        val board = mockk<Leaderboard> {
+            every { getTop(1) } returns entry
+            every { getTop(2) } returns null
+        }
+        val leaderboards = LeaderboardService { true }
+
+        leaderboards.replace(mapOf("miner" to board), mockk())
+
+        assertSame(top, leaderboards.getTop(miner, 1))
+        assertNull(leaderboards.getTop(miner, 2))
+        assertNull(leaderboards.getTop(job("farmer"), 1))
     }
 
     @Test

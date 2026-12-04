@@ -23,13 +23,13 @@ internal fun CommandBuilder<CommandSender>.unlockCommand(services: CommandServic
         }
 
         player.runOwnedIfOnline(plugin) {
-            services.store.setLevel(player, job.keys, 1)
-
-            replyWithoutPlaceholders(
-                "unlocked-job",
-                "player" to PlayerUtils.getSavedDisplayName(player),
-                "job" to job.name
-            )
+            if (services.membership.unlock(player, job)) {
+                replyWithoutPlaceholders(
+                    "unlocked-job",
+                    "player" to PlayerUtils.getSavedDisplayName(player),
+                    "job" to job.name
+                )
+            }
         }
     }
 

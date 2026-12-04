@@ -41,7 +41,7 @@ class JobText(
                         "%job%" to job.name,
                         "%join_price%" to job.rules.joinPrice.getDisplay(player),
                         "%leave_price%" to job.rules.leavePrice.getDisplay(player),
-                        "%rank%" to (leaderboards.position(player, job)?.toString() ?: settings.emptyPosition)
+                        "%rank%" to (leaderboards.getPosition(player, job)?.toString() ?: settings.emptyPosition)
                     ),
                     type = "level",
                     value = level

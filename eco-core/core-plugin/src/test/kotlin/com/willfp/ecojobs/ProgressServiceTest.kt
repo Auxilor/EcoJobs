@@ -2,23 +2,43 @@ package com.willfp.ecojobs
 
 import com.willfp.ecojobs.api.event.PlayerJobExpGainEvent
 import com.willfp.ecojobs.api.event.PlayerJobLevelUpEvent
+import com.willfp.ecojobs.api.event.PlayerJobResetEvent
 import com.willfp.ecojobs.jobs.service.Job
 import com.willfp.ecojobs.jobs.service.MembershipService
 import com.willfp.ecojobs.jobs.service.ProgressService
+import io.mockk.every
 import io.mockk.mockk
+import io.mockk.mockkStatic
+import io.mockk.unmockkStatic
+import org.bukkit.Bukkit
 import org.bukkit.entity.Player
+import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import java.util.logging.Logger
 
+@Suppress("F010")
 class ProgressServiceTest {
     private val player = mockk<Player>()
     private val miner = job("miner")
     private val fake = FakeStore().apply {
         activeIds = listOf("miner")
         levels[miner.keys] = 1
+    }
+
+    @BeforeEach
+    fun mainThread() {
+        mockkStatic(Bukkit::class)
+        every { Bukkit.isPrimaryThread() } returns true
+    }
+
+    @AfterEach
+    fun release() {
+        unmockkStatic(Bukkit::class)
     }
 
     private fun progress(events: RecordingEvents = RecordingEvents(), multiplier: Double = 1.0) = ProgressService(
@@ -120,5 +140,16 @@ class ProgressServiceTest {
         progress().reset(player, locked, relock = false)
 
         assertEquals(1, level(locked))
+    }
+
+    @Test
+    fun `reset fires after saving`() {
+        val events = RecordingEvents()
+        fake.levels[miner.keys] = 4
+
+        progress(events).reset(player, miner)
+
+        assertEquals(1, level())
+        assertSame(miner, events.fired.filterIsInstance<PlayerJobResetEvent>().single().job)
     }
 }

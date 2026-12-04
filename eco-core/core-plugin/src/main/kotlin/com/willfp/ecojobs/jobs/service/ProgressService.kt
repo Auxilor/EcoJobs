@@ -1,5 +1,6 @@
 package com.willfp.ecojobs.jobs.service
 
+import com.willfp.ecojobs.api.event.PlayerJobResetEvent
 import com.willfp.ecojobs.core.event.EventDispatcher
 import com.willfp.ecojobs.jobs.model.isGrantableAmount
 import org.bukkit.OfflinePlayer
@@ -75,10 +76,14 @@ class ProgressService(
         }
     }
 
-    /** Level and XP back to the start. With [relock], a job not unlocked by default locks again. */
+    /**
+     * Level and XP back to the start, then fires [PlayerJobResetEvent]. With [relock], a job not
+     * unlocked by default locks again.
+     */
     fun reset(player: OfflinePlayer, job: Job, relock: Boolean = true) {
         store.setLevel(player, job.keys, if (relock && !job.isUnlockedByDefault) 0 else 1)
         store.setXp(player, job.keys, 0.0)
+        events.dispatch(PlayerJobResetEvent(player, job))
     }
 
     private fun isGrantable(amount: Double, job: Job): Boolean {

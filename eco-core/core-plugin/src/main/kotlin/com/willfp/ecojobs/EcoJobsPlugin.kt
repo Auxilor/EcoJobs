@@ -1,6 +1,8 @@
 package com.willfp.ecojobs
 
 import com.willfp.ecojobs.api.EcoJobsApi
+import com.willfp.ecojobs.api.category.JobCategory as JobCategoryApi
+import com.willfp.ecojobs.api.job.Job as JobApi
 import com.willfp.ecojobs.categories.integration.CategoryCommands
 import com.willfp.ecojobs.categories.integration.CategoryLoader
 import com.willfp.ecojobs.categories.service.CategoryService
@@ -25,6 +27,8 @@ import com.willfp.ecojobs.jobs.integration.LeaderboardRegistrar
 import com.willfp.ecojobs.jobs.integration.PriceListener
 import com.willfp.ecojobs.jobs.integration.ResetOnLeaveListener
 import com.willfp.ecojobs.jobs.service.Job
+import com.willfp.ecojobs.jobs.service.JobMembershipService
+import com.willfp.ecojobs.jobs.service.JobProgressService
 import com.willfp.ecojobs.jobs.service.JobService
 import com.willfp.ecojobs.jobs.service.JobStore
 import com.willfp.ecojobs.jobs.service.LeaderboardService
@@ -35,7 +39,7 @@ import com.willfp.ecojobs.jobs.service.XpBindingService
 import com.willfp.ecojobs.jobs.ui.JobIcons
 import com.willfp.ecojobs.jobs.ui.JobLeaveMenus
 import com.willfp.ecojobs.jobs.ui.JobLevelMenus
-import com.willfp.ecojobs.jobs.ui.JobNavigation
+import com.willfp.ecojobs.api.menu.JobMenusManager
 import com.willfp.ecojobs.jobs.ui.JobText
 import com.willfp.ecojobs.jobs.ui.JobsMenus
 import com.willfp.ecojobs.jobs.ui.PlayerInfoIcon
@@ -113,7 +117,7 @@ class EcoJobsPlugin : EcoPlugin() {
     private val leaveMenus = JobLeaveMenus(this, membership, text, navigation)
     private val categoryCommands = CategoryCommands(this, navigation::openCategory)
 
-    private val commandServices = CommandServices(jobs, membership, progress, store, leaderboards, navigation)
+    private val commandServices = CommandServices(jobs, membership, progress, leaderboards, navigation)
 
     private val placeholderRegistrar = PlaceholderRegistrar(this)
     private val leaderboardRegistrar = LeaderboardRegistrar(this, jobs, store, leaderboards, settings)
@@ -132,7 +136,14 @@ class EcoJobsPlugin : EcoPlugin() {
 
         server.servicesManager.register(
             EcoJobsApi::class.java,
-            EcoJobsServices(jobs),
+            EcoJobsServices(
+                jobs = jobs,
+                categories = jobCategories,
+                membership = JobMembershipService(jobs, membership),
+                progress = JobProgressService(jobs, store, progress, money),
+                leaderboards = leaderboards,
+                menus = navigation
+            ),
             this,
             ServicePriority.Normal
         )
@@ -188,21 +199,21 @@ class EcoJobsPlugin : EcoPlugin() {
         xpBindings.unbindAll()
     }
 
-    private inner class Navigation : JobNavigation {
+    private inner class Navigation : JobMenusManager {
         override fun openJobs(player: Player) {
             jobsMenus.open(player)
         }
 
-        override fun openCategory(player: Player, category: JobCategory) {
-            jobsMenus.open(player, category)
+        override fun openCategory(player: Player, category: JobCategoryApi) {
+            jobCategories.getCategory(category.id)?.let { jobsMenus.open(player, it) }
         }
 
-        override fun openLevels(player: Player, job: Job) {
-            levelMenus.open(player, job)
+        override fun openLevels(player: Player, job: JobApi) {
+            jobs.loaded(job)?.let { levelMenus.open(player, it) }
         }
 
-        override fun openLeave(player: Player, job: Job) {
-            leaveMenus.open(player, job)
+        override fun openLeave(player: Player, job: JobApi) {
+            jobs.loaded(job)?.let { leaveMenus.open(player, it) }
         }
     }
 }

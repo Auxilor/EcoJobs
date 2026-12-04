@@ -1,5 +1,6 @@
 package com.willfp.ecojobs.jobs.ui
 
+import com.willfp.ecojobs.api.menu.JobMenusManager
 import com.willfp.ecojobs.jobs.service.Job
 import com.willfp.ecojobs.jobs.service.JobStore
 import org.bukkit.entity.Player
@@ -14,7 +15,7 @@ class JobLevelMenus(
     private val plugin: EcoPlugin,
     private val store: JobStore,
     private val text: JobText,
-    private val navigation: JobNavigation
+    private val navigation: JobMenusManager
 ) {
     @Volatile
     private var menus = emptyMap<String, Menu>()

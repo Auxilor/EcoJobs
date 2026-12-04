@@ -47,7 +47,7 @@ class JobPlaceholders(
             PlayerlessPlaceholder(plugin, "${id}_name") { job.name },
             PlayerPlaceholder(plugin, "${id}_level") { player -> store.level(player, job.keys).toString() },
             PlayerPlaceholder(plugin, "${id}_active") { player -> membership.isActive(player, job).toString() },
-            PlayerPlaceholder(plugin, "${id}_total_players") { leaderboards.totalPlayers(job).toString() }
+            PlayerPlaceholder(plugin, "${id}_total_players") { leaderboards.getTotalPlayers(job).toString() }
         )
     }
 

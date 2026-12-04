@@ -2,6 +2,7 @@ package com.willfp.ecojobs.jobs.service
 
 import com.willfp.ecojobs.api.event.PlayerJobJoinEvent
 import com.willfp.ecojobs.api.event.PlayerJobLeaveEvent
+import com.willfp.ecojobs.api.event.PlayerJobUnlockEvent
 import com.willfp.ecojobs.core.event.EventDispatcher
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
@@ -53,6 +54,17 @@ class MembershipService(
         if (isActive(player, job) && events.dispatch(PlayerJobLeaveEvent(player, job))) {
             forceLeave(player, job)
         }
+    }
+
+    /** Unlocks [job] at level 1 unless already unlocked, firing [PlayerJobUnlockEvent]. */
+    fun unlock(player: OfflinePlayer, job: Job): Boolean {
+        if (hasJob(player, job) || !events.dispatch(PlayerJobUnlockEvent(player, job))) {
+            return false
+        }
+
+        store.setLevel(player, job.keys, 1)
+
+        return true
     }
 
     /** Leaves [job] with no event and no checks. */
