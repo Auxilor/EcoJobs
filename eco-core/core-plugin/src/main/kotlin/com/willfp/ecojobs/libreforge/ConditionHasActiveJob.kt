@@ -1,6 +1,6 @@
 package com.willfp.ecojobs.libreforge
 
-import com.willfp.ecojobs.api.activeJobs
+import com.willfp.ecojobs.jobs.service.MembershipService
 import org.bukkit.entity.Player
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
@@ -11,7 +11,9 @@ import wiki.ecohub.rules.holder.Dispatcher
 import wiki.ecohub.rules.holder.ProvidedHolder
 import wiki.ecohub.rules.holder.get
 
-object ConditionHasActiveJob : Condition<NoCompileData>("has_active_job") {
+class ConditionHasActiveJob(
+    private val membership: MembershipService
+) : Condition<NoCompileData>("has_active_job") {
     override val description = "Passes when the player has joined the specified job."
 
     override val categories = setOf("player")
@@ -33,6 +35,6 @@ object ConditionHasActiveJob : Condition<NoCompileData>("has_active_job") {
     ): Boolean {
         val player = dispatcher.get<Player>() ?: return false
 
-        return player.activeJobs.any { it.id == config.getString("job").lowercase() }
+        return membership.active(player).any { it.id == config.getString("job").lowercase() }
     }
 }

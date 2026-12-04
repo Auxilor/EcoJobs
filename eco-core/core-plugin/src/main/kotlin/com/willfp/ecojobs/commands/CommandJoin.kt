@@ -1,39 +1,36 @@
 package com.willfp.ecojobs.commands
 
-import com.willfp.ecojobs.api.canJoinJob
-import com.willfp.ecojobs.api.hasJob
-import com.willfp.ecojobs.api.hasJobActive
-import com.willfp.ecojobs.api.joinJob
-import com.willfp.ecojobs.jobs.Jobs
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 
-internal fun CommandBuilder<CommandSender>.joinCommand() = playerSubcommand(
+internal fun CommandBuilder<CommandSender>.joinCommand(services: CommandServices) = playerSubcommand(
     name = "join",
     permission = "ecojobs.command.join"
 ) {
+    val membership = services.membership
+
     executes {
         val id = argument(0, "needs-job")
-        val job = Jobs.getByID(id)?.takeIf { sender.hasJob(it) } ?: fail("invalid-job")
+        val job = services.jobs.getJob(id)?.takeIf { membership.hasJob(sender, it) } ?: fail("invalid-job")
 
-        if (sender.hasJobActive(job)) {
+        if (membership.isActive(sender, job)) {
             fail("job-already-joined")
         }
 
-        if (!sender.canJoinJob(job)) {
+        if (!membership.canJoin(sender, job)) {
             fail("cannot-join-job")
         }
 
-        sender.joinJob(job)
+        membership.join(sender, job)
 
-        if (sender.hasJobActive(job)) {
+        if (membership.isActive(sender, job)) {
             replyWithoutPlaceholders("joined-job", "job" to job.name)
         }
     }
 
     completes {
         if (args.size == 1) {
-            Jobs.values().filter { sender.hasJob(it) }.map { it.id }
+            services.jobs.getJobs().filter { membership.hasJob(sender, it) }.map { it.id }
         } else {
             emptyList()
         }

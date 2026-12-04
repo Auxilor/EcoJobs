@@ -1,33 +1,30 @@
 package com.willfp.ecojobs.commands
 
-import com.willfp.ecojobs.api.activeJobs
-import com.willfp.ecojobs.api.hasJob
-import com.willfp.ecojobs.api.hasJobActive
-import com.willfp.ecojobs.api.leaveJob
-import com.willfp.ecojobs.jobs.Jobs
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 
-internal fun CommandBuilder<CommandSender>.leaveCommand() = playerSubcommand(
+internal fun CommandBuilder<CommandSender>.leaveCommand(services: CommandServices) = playerSubcommand(
     name = "leave",
     permission = "ecojobs.command.leave"
 ) {
+    val membership = services.membership
+
     executes {
         val id = argument(0, "needs-job")
 
-        if (sender.activeJobs.isEmpty()) {
+        if (membership.active(sender).isEmpty()) {
             fail("no-job")
         }
 
-        val job = Jobs.getByID(id)?.takeIf { sender.hasJob(it) } ?: fail("invalid-job")
+        val job = services.jobs.getJob(id)?.takeIf { membership.hasJob(sender, it) } ?: fail("invalid-job")
 
-        if (!sender.hasJobActive(job)) {
+        if (!membership.isActive(sender, job)) {
             fail("not-in-job")
         }
 
-        sender.leaveJob(job)
+        membership.leave(sender, job)
 
-        if (sender.hasJobActive(job)) {
+        if (membership.isActive(sender, job)) {
             reply("cant-leave-job", "job" to job.name)
         } else {
             reply("left-job", "job" to job.name)
@@ -36,7 +33,7 @@ internal fun CommandBuilder<CommandSender>.leaveCommand() = playerSubcommand(
 
     completes {
         if (args.size == 1) {
-            Jobs.values().filter { sender.hasJobActive(it) }.map { it.id }
+            membership.active(sender).map { it.id }
         } else {
             emptyList()
         }

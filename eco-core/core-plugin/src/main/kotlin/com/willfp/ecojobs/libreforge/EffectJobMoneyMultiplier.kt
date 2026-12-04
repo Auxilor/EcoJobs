@@ -1,15 +1,17 @@
 package com.willfp.ecojobs.libreforge
 
 import com.willfp.ecojobs.api.event.PlayerJobMoneyGainEvent
-import com.willfp.ecojobs.jobs.Job
-import com.willfp.ecojobs.jobs.Jobs
+import com.willfp.ecojobs.jobs.service.Job
+import com.willfp.ecojobs.jobs.service.JobService
 import org.bukkit.event.EventHandler
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.arguments
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.rules.effect.MultiMultiplierEffect
 
-object EffectJobMoneyMultiplier : MultiMultiplierEffect<Job>("job_money_multiplier") {
+class EffectJobMoneyMultiplier(
+    private val jobs: JobService
+) : MultiMultiplierEffect<Job>("job_money_multiplier") {
     override val description = "Multiplies money earned for one or all EcoJobs jobs while the holder is active."
 
     override val categories = setOf("economy")
@@ -30,12 +32,14 @@ object EffectJobMoneyMultiplier : MultiMultiplierEffect<Job>("job_money_multipli
 
     override val key = "jobs"
 
-    override fun getElement(key: String) = Jobs.getByID(key)
+    override fun getElement(key: String) = jobs.getJob(key)
 
-    override fun getAllElements() = Jobs.values()
+    override fun getAllElements() = jobs.getJobs()
 
     @EventHandler(ignoreCancelled = true)
     fun handle(event: PlayerJobMoneyGainEvent) {
-        event.amount *= getMultiplier(event.player.toDispatcher(), event.job)
+        val job = jobs.loaded(event.job) ?: return
+
+        event.amount *= getMultiplier(event.player.toDispatcher(), job)
     }
 }

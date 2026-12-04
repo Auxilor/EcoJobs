@@ -1,10 +1,6 @@
 package com.willfp.ecojobs.commands
 
-import com.willfp.ecojobs.api.forceLeaveJob
-import com.willfp.ecojobs.api.hasJob
-import com.willfp.ecojobs.api.resetJob
-import com.willfp.ecojobs.jobs.Job
-import com.willfp.ecojobs.jobs.Jobs
+import com.willfp.ecojobs.jobs.service.Job
 import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
 import org.bukkit.command.CommandSender
@@ -15,7 +11,7 @@ import wiki.ecohub.data.playerbase.forEachSavedPlayerOwned
 import wiki.ecohub.game.entity.player.PlayerUtils
 import wiki.ecohub.game.entity.runOwned
 
-internal fun CommandBuilder<CommandSender>.resetCommand() = subcommand(
+internal fun CommandBuilder<CommandSender>.resetCommand(services: CommandServices) = subcommand(
     name = "reset",
     permission = "ecojobs.command.reset"
 ) {
@@ -27,19 +23,24 @@ internal fun CommandBuilder<CommandSender>.resetCommand() = subcommand(
 
         when {
             allPlayers && allJobs -> {
-                resetAllPlayers(Jobs.values(), plugin.langYml.getMessage("reset-all-players-all-jobs"))
+                resetAllPlayers(
+                    services,
+                    services.jobs.getJobs(),
+                    plugin.langYml.getMessage("reset-all-players-all-jobs")
+                )
             }
 
             allPlayers -> {
-                val job = Jobs.getByID(jobName) ?: fail("invalid-job")
+                val job = services.jobs.getJob(jobName) ?: fail("invalid-job")
                 resetAllPlayers(
+                    services,
                     listOf(job),
                     plugin.langYml.getMessage("reset-all-players").replace(oldValue = "%job%", newValue = job.name)
                 )
             }
 
             else -> {
-                resetPlayer(Bukkit.getPlayer(playerName) ?: fail("invalid-player"), jobName, allJobs)
+                resetPlayer(services, Bukkit.getPlayer(playerName) ?: fail("invalid-player"), jobName, allJobs)
             }
         }
     }
@@ -47,30 +48,35 @@ internal fun CommandBuilder<CommandSender>.resetCommand() = subcommand(
     completes {
         when (args.size) {
             1 -> listOf("all") + playerNames()
-            2 -> listOf("all") + Jobs.values().map { it.id }
+            2 -> listOf("all") + services.jobs.ids()
             else -> emptyList()
         }
     }
 }
 
-private fun CommandContext<CommandSender>.resetPlayer(player: Player, jobName: String, allJobs: Boolean) {
+private fun CommandContext<CommandSender>.resetPlayer(
+    services: CommandServices,
+    player: Player,
+    jobName: String,
+    allJobs: Boolean
+) {
     if (allJobs) {
         player.runOwned(plugin) {
-            resetJobs(player, Jobs.values())
+            resetJobs(services, player, services.jobs.getJobs())
             reply("reset-all-jobs", "player" to PlayerUtils.getSavedDisplayName(player))
         }
         return
     }
 
-    val job = Jobs.getByID(jobName) ?: fail("invalid-job")
+    val job = services.jobs.getJob(jobName) ?: fail("invalid-job")
 
-    if (!player.hasJob(job)) {
+    if (!services.membership.hasJob(player, job)) {
         fail("doesnt-have-job")
     }
 
     player.runOwned(plugin) {
-        player.forceLeaveJob(job)
-        player.resetJob(job)
+        services.membership.forceLeave(player, job)
+        services.progress.reset(player, job)
 
         replyWithoutPlaceholders(
             "reset-xp",
@@ -80,19 +86,23 @@ private fun CommandContext<CommandSender>.resetPlayer(player: Player, jobName: S
     }
 }
 
-private fun CommandContext<CommandSender>.resetAllPlayers(jobs: Collection<Job>, message: String) {
+private fun CommandContext<CommandSender>.resetAllPlayers(
+    services: CommandServices,
+    jobs: Collection<Job>,
+    message: String
+) {
     forEachSavedPlayerOwned(
         plugin,
         "Failed to reset jobs for every player",
         then = { sender.sendMessage(message) }
-    ) { player -> resetJobs(player, jobs) }
+    ) { player -> resetJobs(services, player, jobs) }
 }
 
-private fun resetJobs(player: OfflinePlayer, jobs: Collection<Job>) {
+private fun resetJobs(services: CommandServices, player: OfflinePlayer, jobs: Collection<Job>) {
     for (job in jobs) {
-        if (player.hasJob(job)) {
-            player.forceLeaveJob(job)
-            player.resetJob(job)
+        if (services.membership.hasJob(player, job)) {
+            services.membership.forceLeave(player, job)
+            services.progress.reset(player, job)
         }
     }
 }

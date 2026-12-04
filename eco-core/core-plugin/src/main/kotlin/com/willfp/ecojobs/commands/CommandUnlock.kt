@@ -1,15 +1,12 @@
 package com.willfp.ecojobs.commands
 
-import com.willfp.ecojobs.api.hasJob
-import com.willfp.ecojobs.api.setJobLevel
-import com.willfp.ecojobs.jobs.Jobs
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.game.entity.player.PlayerUtils
 import wiki.ecohub.game.entity.player.findKnownPlayer
 import wiki.ecohub.game.entity.player.runOwnedIfOnline
 
-internal fun CommandBuilder<CommandSender>.unlockCommand() = subcommand(
+internal fun CommandBuilder<CommandSender>.unlockCommand(services: CommandServices) = subcommand(
     name = "unlock",
     permission = "ecojobs.command.unlock"
 ) {
@@ -19,14 +16,14 @@ internal fun CommandBuilder<CommandSender>.unlockCommand() = subcommand(
 
         val player = findKnownPlayer(playerName) ?: fail("invalid-player")
 
-        val job = Jobs.getByID(jobId) ?: fail("invalid-job")
+        val job = services.jobs.getJob(jobId) ?: fail("invalid-job")
 
-        if (player.hasJob(job)) {
+        if (services.membership.hasJob(player, job)) {
             fail("already-has-job")
         }
 
         player.runOwnedIfOnline(plugin) {
-            player.setJobLevel(job, 1)
+            services.store.setLevel(player, job.keys, 1)
 
             replyWithoutPlaceholders(
                 "unlocked-job",
@@ -39,7 +36,7 @@ internal fun CommandBuilder<CommandSender>.unlockCommand() = subcommand(
     completes {
         when (args.size) {
             1 -> playerNames()
-            2 -> Jobs.values().map { it.id }
+            2 -> services.jobs.ids().toList()
             else -> emptyList()
         }
     }

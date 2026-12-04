@@ -1,9 +1,5 @@
 package com.willfp.ecojobs.commands
 
-import com.willfp.ecojobs.api.giveExactJobExperience
-import com.willfp.ecojobs.api.hasJob
-import com.willfp.ecojobs.api.hasJobActive
-import com.willfp.ecojobs.jobs.Jobs
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.stdlib.toNiceString
@@ -14,7 +10,7 @@ private val xpCompletions = listOf("10", "100", "1000", "10000")
 
 private const val AMOUNT_ARGS = 3
 
-internal fun CommandBuilder<CommandSender>.giveXPCommand() = subcommand(
+internal fun CommandBuilder<CommandSender>.giveXPCommand(services: CommandServices) = subcommand(
     name = "givexp",
     permission = "ecojobs.command.givexp"
 ) {
@@ -23,20 +19,20 @@ internal fun CommandBuilder<CommandSender>.giveXPCommand() = subcommand(
         val jobId = argument(1, "needs-job")
         val amountArg = argument(2, "needs-amount")
 
-        val job = Jobs.getByID(jobId) ?: fail("invalid-job")
+        val job = services.jobs.getJob(jobId) ?: fail("invalid-job")
 
-        if (!player.hasJob(job)) {
+        if (!services.membership.hasJob(player, job)) {
             fail("doesnt-have-job")
         }
 
-        if (!player.hasJobActive(job)) {
+        if (!services.membership.isActive(player, job)) {
             fail("player-not-in-job")
         }
 
         val amount = amountArg.toDoubleOrNull()?.takeIf { it.isFinite() && it > 0.0 } ?: fail("invalid-amount")
 
         player.runOwned(plugin) {
-            player.giveExactJobExperience(job, amount)
+            services.progress.giveExactXp(player, job, amount)
 
             replyWithoutPlaceholders(
                 "gave-xp",
@@ -50,7 +46,7 @@ internal fun CommandBuilder<CommandSender>.giveXPCommand() = subcommand(
     completes {
         when (args.size) {
             1 -> playerNames()
-            2 -> Jobs.values().map { it.id }
+            2 -> services.jobs.ids().toList()
             AMOUNT_ARGS -> xpCompletions
             else -> emptyList()
         }
