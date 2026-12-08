@@ -36,7 +36,6 @@ jobs:
   reset-on-quit-relocks: false # If reset-on-quit puts a job that is not unlocked by default back to locked
 
 gui:
-  rows: 6
 
   # The title of the jobs menu.
   # Supports %page% and %max_page% placeholders.
@@ -47,7 +46,7 @@ gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -184,7 +183,6 @@ gui:
   custom-slots: [ ]
 
 level-gui:
-  rows: 6
 
   # The title of the job level menu.
   # Supports %job%, %page% and %max_page% placeholders.
@@ -196,7 +194,7 @@ level-gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -294,7 +292,6 @@ level-gui:
   custom-slots: [ ]
 
 leave-gui:
-  rows: 3
 
   title: "Confirm Leaving %job%"
 
@@ -303,7 +300,7 @@ leave-gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
