@@ -18,9 +18,8 @@ object FilterJob : Filter<NoCompileData, Collection<String>>("job") {
         "Passes automatically when the trigger event is not related to a job."
     )
 
-    override fun getValue(config: Config, data: TriggerData?, key: String): Collection<String> {
-        return config.getStrings(key)
-    }
+    override fun getValue(config: Config, data: TriggerData?, key: String): Collection<String> =
+        config.getStrings(key)
 
     override fun isMet(data: TriggerData, value: Collection<String>, compileData: NoCompileData): Boolean {
         val event = data.event as? JobEvent ?: return true
