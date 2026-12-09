@@ -5,10 +5,10 @@ import com.willfp.ecojobs.jobs.service.JobService
 import com.willfp.ecojobs.jobs.service.JobStore
 import com.willfp.ecojobs.jobs.service.LeaderboardService
 import wiki.ecohub.core.plugin.EcoPlugin
-import wiki.ecohub.modules.leaderboards.Leaderboard
-import wiki.ecohub.modules.leaderboards.Leaderboards
-import wiki.ecohub.modules.leaderboards.registerCategoryTopPlaceholders
-import wiki.ecohub.modules.leaderboards.registerStandardPlaceholders
+import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboard
+import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboards
+import wiki.ecohub.modules.leaderboards.placeholder.registerCategoryTopPlaceholders
+import wiki.ecohub.modules.leaderboards.placeholder.registerStandardPlaceholders
 
 /**
  * Registers each job's level leaderboard and the active jobs tally, after unregistering the old

@@ -1,8 +1,8 @@
 package com.willfp.ecojobs.jobs.integration
 
 import wiki.ecohub.config.Config
-import wiki.ecohub.modules.progression.LevelPlaceholders
-import wiki.ecohub.modules.progression.getStringsForLevel
+import wiki.ecohub.modules.progression.placeholder.LevelPlaceholders
+import wiki.ecohub.modules.progression.placeholder.getStringsForLevel
 import java.util.concurrent.ConcurrentHashMap
 
 /** A job's per-level lore lists, with its level placeholders filled in. */

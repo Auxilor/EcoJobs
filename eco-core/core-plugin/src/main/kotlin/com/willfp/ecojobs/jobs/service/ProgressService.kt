@@ -5,8 +5,8 @@ import com.willfp.ecojobs.core.event.EventDispatcher
 import com.willfp.ecojobs.jobs.model.isGrantableAmount
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
-import wiki.ecohub.modules.progression.LevelProgression
-import wiki.ecohub.modules.progression.StopReason
+import wiki.ecohub.modules.progression.curve.LevelProgression
+import wiki.ecohub.modules.progression.curve.StopReason
 import java.util.logging.Logger
 
 /** Players' XP and levels in jobs: gaining XP, levelling up and resetting. */

@@ -8,13 +8,13 @@ import org.bukkit.inventory.ItemStack
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.builder.ItemStackBuilder
-import wiki.ecohub.modules.menus.getGUIRows
-import wiki.ecohub.modules.menus.getSlotLocations
-import wiki.ecohub.modules.menus.menu
+import wiki.ecohub.modules.menus.helper.getGUIRows
+import wiki.ecohub.modules.menus.helper.getSlotLocations
+import wiki.ecohub.modules.menus.helper.menu
 import wiki.ecohub.modules.menus.menu.Menu
-import wiki.ecohub.modules.menus.onLeftClick
-import wiki.ecohub.modules.menus.setMask
-import wiki.ecohub.modules.menus.slot
+import wiki.ecohub.modules.menus.helper.onLeftClick
+import wiki.ecohub.modules.menus.helper.setMask
+import wiki.ecohub.modules.menus.helper.slot
 import wiki.ecohub.ui.text.formatEco
 
 /** Each job's leave confirmation menu. Rebuilt on reload. */

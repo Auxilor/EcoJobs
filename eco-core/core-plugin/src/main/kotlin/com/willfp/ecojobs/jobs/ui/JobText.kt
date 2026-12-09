@@ -9,8 +9,8 @@ import com.willfp.ecojobs.jobs.service.ProgressService
 import org.bukkit.entity.Player
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.core.stdlib.toNiceString
-import wiki.ecohub.modules.progression.ProgressionPlaceholders
-import wiki.ecohub.modules.progression.formatXpToReach
+import wiki.ecohub.modules.progression.placeholder.ProgressionPlaceholders
+import wiki.ecohub.modules.progression.placeholder.formatXpToReach
 import wiki.ecohub.ui.text.formatEco
 
 /** Fills a job's placeholders into lore and messages. */

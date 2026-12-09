@@ -11,7 +11,7 @@ import com.willfp.ecojobs.jobs.service.ProgressService
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.core.stdlib.toNiceString
 import wiki.ecohub.math.NumberUtils
-import wiki.ecohub.modules.progression.formatXpToReach
+import wiki.ecohub.modules.progression.placeholder.formatXpToReach
 import wiki.ecohub.ui.placeholder.Placeholder
 import wiki.ecohub.ui.placeholder.type.PlayerDynamicPlaceholder
 import wiki.ecohub.ui.placeholder.type.PlayerPlaceholder

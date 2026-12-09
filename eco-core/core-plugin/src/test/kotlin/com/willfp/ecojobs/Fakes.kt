@@ -14,8 +14,8 @@ import io.mockk.mockk
 import org.bukkit.event.Cancellable
 import org.bukkit.event.Event
 import wiki.ecohub.core.registry.KRegistrable
-import wiki.ecohub.modules.progression.BrokenLevelWarnings
-import wiki.ecohub.modules.progression.LevelCurve
+import wiki.ecohub.modules.progression.placeholder.BrokenLevelWarnings
+import wiki.ecohub.modules.progression.curve.LevelCurve
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.logging.Logger
 

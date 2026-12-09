@@ -50,7 +50,7 @@ import org.bukkit.plugin.ServicePriority
 import wiki.ecohub.config.category.NativeConfigCategory
 import wiki.ecohub.core.command.EcoCommand
 import wiki.ecohub.core.plugin.EcoPlugin
-import wiki.ecohub.modules.progression.XpMultipliers
+import wiki.ecohub.modules.progression.xp.XpMultipliers
 import wiki.ecohub.provider.economy.ExternalEconomyService
 import wiki.ecohub.provider.metrics.EcoMetricsChart
 import wiki.ecohub.rules.holder.registerSpecificHolderProvider

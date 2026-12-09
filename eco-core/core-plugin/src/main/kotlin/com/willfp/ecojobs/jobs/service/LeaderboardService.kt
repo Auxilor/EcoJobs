@@ -3,8 +3,8 @@ package com.willfp.ecojobs.jobs.service
 import com.willfp.ecojobs.api.job.Job as JobApi
 import com.willfp.ecojobs.api.leaderboard.JobLeaderboardsManager
 import org.bukkit.OfflinePlayer
-import wiki.ecohub.modules.leaderboards.Leaderboard
-import wiki.ecohub.modules.leaderboards.PlayerbaseTally
+import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboard
+import wiki.ecohub.modules.leaderboards.playerbase.PlayerbaseTally
 
 /**
  * Each job's level leaderboard and the tally of players in each job. Swapped whole on reload and

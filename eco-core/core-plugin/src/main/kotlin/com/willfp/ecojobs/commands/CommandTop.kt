@@ -2,8 +2,8 @@ package com.willfp.ecojobs.commands
 
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
-import wiki.ecohub.modules.leaderboards.TopListing
-import wiki.ecohub.modules.leaderboards.topSubcommand
+import wiki.ecohub.modules.leaderboards.command.TopListing
+import wiki.ecohub.modules.leaderboards.command.topSubcommand
 
 /**
  * `top <job> [page]` shows one job's level leaderboard.

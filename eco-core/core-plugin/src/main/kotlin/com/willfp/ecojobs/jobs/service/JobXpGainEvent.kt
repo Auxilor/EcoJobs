@@ -2,7 +2,7 @@ package com.willfp.ecojobs.jobs.service
 
 import com.willfp.ecojobs.api.event.PlayerJobExpGainEvent
 import org.bukkit.entity.Player
-import wiki.ecohub.modules.progression.XpGainEvent
+import wiki.ecohub.modules.progression.level.XpGainEvent
 
 /** [PlayerJobExpGainEvent] as the progression module's XP gain event, for the job levelled kind. */
 class JobXpGainEvent(

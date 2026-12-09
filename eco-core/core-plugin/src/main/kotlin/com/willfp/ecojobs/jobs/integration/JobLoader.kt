@@ -18,9 +18,9 @@ import wiki.ecohub.core.price.ConfiguredPrice
 import wiki.ecohub.core.price.PriceEconomy
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.math.evaluateExpression
-import wiki.ecohub.modules.progression.BrokenLevelWarnings
-import wiki.ecohub.modules.progression.LevelCurves
-import wiki.ecohub.modules.progression.LevelInjectable
+import wiki.ecohub.modules.progression.placeholder.BrokenLevelWarnings
+import wiki.ecohub.modules.progression.curve.LevelCurves
+import wiki.ecohub.modules.progression.level.LevelInjectable
 import wiki.ecohub.rules.chain.Chain
 import wiki.ecohub.rules.chain.NormalExecutorFactory
 import wiki.ecohub.rules.condition.Conditions

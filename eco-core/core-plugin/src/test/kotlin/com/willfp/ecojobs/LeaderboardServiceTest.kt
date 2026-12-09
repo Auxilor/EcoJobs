@@ -10,9 +10,9 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
-import wiki.ecohub.modules.leaderboards.Leaderboard
-import wiki.ecohub.modules.leaderboards.LeaderboardEntry
-import wiki.ecohub.modules.leaderboards.PlayerbaseTally
+import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboard
+import wiki.ecohub.modules.leaderboards.leaderboard.LeaderboardEntry
+import wiki.ecohub.modules.leaderboards.playerbase.PlayerbaseTally
 import java.util.UUID
 
 class LeaderboardServiceTest {
