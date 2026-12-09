@@ -20,8 +20,8 @@ class ConditionHasActiveJob(
 
     override val arguments = arguments {
         require(
-            "job",
-            "You must specify the job!",
+            name = "job",
+            message = "You must specify the job!",
             description = "The id of the job the player must have joined.",
             type = ArgType.STRING
         )
