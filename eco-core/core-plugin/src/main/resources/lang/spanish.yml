@@ -26,14 +26,12 @@ messages:
   reset-all-jobs: "&f¡Has reiniciado la XP de %player%&f en todos los trabajos!"
   reset-all-players-all-jobs: "&f¡Has reiniciado la XP de todos los jugadores en todos los trabajos!"
   needs-job: "&c¡Debes indicar un trabajo!"
-  need-amount: "&c¡Debes indicar una cantidad!"
   invalid-player: "&c¡Jugador no válido!"
   invalid-job: "&c¡Trabajo no válido!"
   already-has-job: "&c¡El jugador ya tiene este trabajo!"
   doesnt-have-job: "&c¡El jugador no tiene este trabajo!"
   player-not-in-job: "&c¡El jugador no está en este trabajo!"
   unlocked-job: "&f¡Trabajo %job%&f desbloqueado para %player%!"
-  cannot-spawn-job: "&c¡Ya tienes este trabajo desbloqueado!"
   invalid-amount: "&c¡Cantidad no válida!"
   no-job: "&c¡No tienes trabajo!"
   joined-job: "&f¡Te has unido al trabajo %job%&f!"
@@ -43,9 +41,6 @@ messages:
   cant-leave-job: "&c¡No puedes dejar el trabajo %job%&f!"
   dont-have-job: "&c¡No tienes este trabajo desbloqueado!"
   not-in-job: "&c¡No estás en este trabajo!"
-
-menu:
-  title: "Trabajos"
 
 infinity: "∞"
 

@@ -26,14 +26,12 @@ messages:
   reset-all-jobs: "&fYou have reset %player%&f's XP for all jobs!"
   reset-all-players-all-jobs: "&fYou have reset all players' XP for all jobs!"
   needs-job: "&cYou must specify a job!"
-  need-amount: "&cYou must specify a amount!"
   invalid-player: "&cInvalid player!"
   invalid-job: "&cInvalid job!"
   already-has-job: "&cPlayer already has this job!"
   doesnt-have-job: "&cPlayer doesn't have this job!"
   player-not-in-job: "&cPlayer is not in this job!"
   unlocked-job: "&fSuccessfully unlocked the %job%&f job for %player%!"
-  cannot-spawn-job: "&cYou already have this job unlocked!"
   invalid-amount: "&cInvalid amount!"
   no-job: "&cYou don't have a job!"
   joined-job: "&fYou have joined the %job%&f job!"
@@ -43,9 +41,6 @@ messages:
   cant-leave-job: "&cYou can't leave the %job%&f job!"
   dont-have-job: "&cYou don't have this job unlocked!"
   not-in-job: "&cYou are not in this job!"
-
-menu:
-  title: "Jobs"
 
 infinity: "∞"
 

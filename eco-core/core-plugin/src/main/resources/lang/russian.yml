@@ -26,14 +26,12 @@ messages:
   reset-all-jobs: "&fТы сбросил XP игрока %player%&f во всех профессиях!"
   reset-all-players-all-jobs: "&fТы сбросил XP всех игроков во всех профессиях!"
   needs-job: "&cУкажи профессию!"
-  need-amount: "&cУкажи количество!"
   invalid-player: "&cНеверный игрок!"
   invalid-job: "&cНеверная профессия!"
   already-has-job: "&cУ игрока уже есть эта профессия!"
   doesnt-have-job: "&cУ игрока нет этой профессии!"
   player-not-in-job: "&cИгрок не состоит в этой профессии!"
   unlocked-job: "&fПрофессия %job%&f успешно открыта для %player%!"
-  cannot-spawn-job: "&cУ тебя уже открыта эта профессия!"
   invalid-amount: "&cНеверное количество!"
   no-job: "&cУ тебя нет профессии!"
   joined-job: "&fТы освоил профессию %job%&f!"
@@ -43,9 +41,6 @@ messages:
   cant-leave-job: "&cТы не можешь покинуть профессию %job%&f!"
   dont-have-job: "&cУ тебя не открыта эта профессия!"
   not-in-job: "&cТы не состоишь в этой профессии!"
-
-menu:
-  title: "Профессии"
 
 infinity: "∞"
 

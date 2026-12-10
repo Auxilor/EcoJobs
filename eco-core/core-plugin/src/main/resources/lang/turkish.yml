@@ -26,14 +26,12 @@ messages:
   reset-all-jobs: "&f%player%&f adlı oyuncunun tüm mesleklerdeki XP'sini sıfırladın!"
   reset-all-players-all-jobs: "&fTüm oyuncuların tüm mesleklerdeki XP'sini sıfırladın!"
   needs-job: "&cBir meslek belirtmelisin!"
-  need-amount: "&cBir miktar belirtmelisin!"
   invalid-player: "&cGeçersiz oyuncu!"
   invalid-job: "&cGeçersiz meslek!"
   already-has-job: "&cOyuncu zaten bu mesleğe sahip!"
   doesnt-have-job: "&cOyuncu bu mesleğe sahip değil!"
   player-not-in-job: "&cOyuncu bu meslekte değil!"
   unlocked-job: "&f%job%&f mesleği %player% için başarıyla açıldı!"
-  cannot-spawn-job: "&cBu mesleğin kilidi zaten açık!"
   invalid-amount: "&cGeçersiz miktar!"
   no-job: "&cBir mesleğin yok!"
   joined-job: "&f%job%&f mesleğine katıldın!"
@@ -43,9 +41,6 @@ messages:
   cant-leave-job: "&c%job%&f mesleğinden ayrılamazsın!"
   dont-have-job: "&cBu mesleğin kilidini açmadın!"
   not-in-job: "&cBu meslekte değilsin!"
-
-menu:
-  title: "Meslekler"
 
 infinity: "∞"
 

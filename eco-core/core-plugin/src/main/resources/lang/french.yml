@@ -26,14 +26,12 @@ messages:
   reset-all-jobs: "&fTu as réinitialisé l'XP de %player%&f dans tous les métiers !"
   reset-all-players-all-jobs: "&fTu as réinitialisé l'XP de tous les joueurs dans tous les métiers !"
   needs-job: "&cTu dois indiquer un métier !"
-  need-amount: "&cTu dois indiquer une quantité !"
   invalid-player: "&cJoueur invalide !"
   invalid-job: "&cMétier invalide !"
   already-has-job: "&cCe joueur a déjà ce métier !"
   doesnt-have-job: "&cCe joueur n'a pas ce métier !"
   player-not-in-job: "&cCe joueur n'exerce pas ce métier !"
   unlocked-job: "&fMétier %job%&f débloqué pour %player% !"
-  cannot-spawn-job: "&cTu as déjà débloqué ce métier !"
   invalid-amount: "&cQuantité invalide !"
   no-job: "&cTu n'as pas de métier !"
   joined-job: "&fTu as rejoint le métier %job%&f !"
@@ -43,9 +41,6 @@ messages:
   cant-leave-job: "&cTu ne peux pas quitter le métier %job%&f !"
   dont-have-job: "&cTu n'as pas débloqué ce métier !"
   not-in-job: "&cTu n'exerces pas ce métier !"
-
-menu:
-  title: "Métiers"
 
 infinity: "∞"
 

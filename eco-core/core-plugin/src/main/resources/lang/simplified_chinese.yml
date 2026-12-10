@@ -26,14 +26,12 @@ messages:
   reset-all-jobs: "&f你已重置 %player%&f 所有职业的经验！"
   reset-all-players-all-jobs: "&f你已重置所有玩家所有职业的经验！"
   needs-job: "&c你必须指定一个职业！"
-  need-amount: "&c你必须指定一个数量！"
   invalid-player: "&c无效的玩家！"
   invalid-job: "&c无效的职业！"
   already-has-job: "&c该玩家已拥有此职业！"
   doesnt-have-job: "&c该玩家没有此职业！"
   player-not-in-job: "&c该玩家不在此职业中！"
   unlocked-job: "&f已成功为 %player% 解锁 %job%&f 职业！"
-  cannot-spawn-job: "&c你已经解锁了此职业！"
   invalid-amount: "&c无效的数量！"
   no-job: "&c你没有职业！"
   joined-job: "&f你已加入 %job%&f 职业！"
@@ -43,9 +41,6 @@ messages:
   cant-leave-job: "&c你无法离开 %job%&f 职业！"
   dont-have-job: "&c你还没有解锁此职业！"
   not-in-job: "&c你不在此职业中！"
-
-menu:
-  title: "职业"
 
 infinity: "∞"
 

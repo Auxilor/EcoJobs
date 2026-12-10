@@ -26,14 +26,12 @@ messages:
   reset-all-jobs: "&fVocê redefiniu o XP de %player%&f em todas as profissões!"
   reset-all-players-all-jobs: "&fVocê redefiniu o XP de todos os jogadores em todas as profissões!"
   needs-job: "&cVocê precisa informar uma profissão!"
-  need-amount: "&cVocê precisa informar uma quantidade!"
   invalid-player: "&cJogador inválido!"
   invalid-job: "&cProfissão inválida!"
   already-has-job: "&cO jogador já tem esta profissão!"
   doesnt-have-job: "&cO jogador não tem esta profissão!"
   player-not-in-job: "&cO jogador não está nesta profissão!"
   unlocked-job: "&fProfissão %job%&f desbloqueada para %player%!"
-  cannot-spawn-job: "&cVocê já desbloqueou esta profissão!"
   invalid-amount: "&cQuantidade inválida!"
   no-job: "&cVocê não tem uma profissão!"
   joined-job: "&fVocê entrou na profissão %job%&f!"
@@ -43,9 +41,6 @@ messages:
   cant-leave-job: "&cVocê não pode sair da profissão %job%&f!"
   dont-have-job: "&cVocê não desbloqueou esta profissão!"
   not-in-job: "&cVocê não está nesta profissão!"
-
-menu:
-  title: "Profissões"
 
 infinity: "∞"
 

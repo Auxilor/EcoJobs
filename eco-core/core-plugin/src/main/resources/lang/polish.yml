@@ -26,14 +26,12 @@ messages:
   reset-all-jobs: "&fZresetowano XP gracza %player%&f we wszystkich pracach!"
   reset-all-players-all-jobs: "&fZresetowano XP wszystkich graczy we wszystkich pracach!"
   needs-job: "&cMusisz podać pracę!"
-  need-amount: "&cMusisz podać ilość!"
   invalid-player: "&cNieprawidłowy gracz!"
   invalid-job: "&cNieprawidłowa praca!"
   already-has-job: "&cGracz ma już tę pracę!"
   doesnt-have-job: "&cGracz nie ma tej pracy!"
   player-not-in-job: "&cGracz nie wykonuje tej pracy!"
   unlocked-job: "&fOdblokowano pracę %job%&f dla gracza %player%!"
-  cannot-spawn-job: "&cMasz już odblokowaną tę pracę!"
   invalid-amount: "&cNieprawidłowa ilość!"
   no-job: "&cNie masz pracy!"
   joined-job: "&fDołączyłeś do pracy %job%&f!"
@@ -43,9 +41,6 @@ messages:
   cant-leave-job: "&cNie możesz opuścić pracy %job%&f!"
   dont-have-job: "&cNie masz odblokowanej tej pracy!"
   not-in-job: "&cNie wykonujesz tej pracy!"
-
-menu:
-  title: "Prace"
 
 infinity: "∞"
 

@@ -26,14 +26,12 @@ messages:
   reset-all-jobs: "&fDu hast die XP von %player%&f in allen Jobs zurückgesetzt!"
   reset-all-players-all-jobs: "&fDu hast die XP aller Spieler in allen Jobs zurückgesetzt!"
   needs-job: "&cDu musst einen Job angeben!"
-  need-amount: "&cDu musst eine Anzahl angeben!"
   invalid-player: "&cUngültiger Spieler!"
   invalid-job: "&cUngültiger Job!"
   already-has-job: "&cDer Spieler hat diesen Job bereits!"
   doesnt-have-job: "&cDer Spieler hat diesen Job nicht!"
   player-not-in-job: "&cDer Spieler ist nicht in diesem Job!"
   unlocked-job: "&fJob %job%&f für %player% erfolgreich freigeschaltet!"
-  cannot-spawn-job: "&cDu hast diesen Job bereits freigeschaltet!"
   invalid-amount: "&cUngültige Anzahl!"
   no-job: "&cDu hast keinen Job!"
   joined-job: "&fDu bist dem Job %job%&f beigetreten!"
@@ -43,9 +41,6 @@ messages:
   cant-leave-job: "&cDu kannst den Job %job%&f nicht verlassen!"
   dont-have-job: "&cDu hast diesen Job nicht freigeschaltet!"
   not-in-job: "&cDu bist nicht in diesem Job!"
-
-menu:
-  title: "Jobs"
 
 infinity: "∞"
 
