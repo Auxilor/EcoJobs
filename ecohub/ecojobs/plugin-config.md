@@ -6,6 +6,11 @@ sidebar_position: 5
 ## Default config.yml
 
 ```yaml
+#
+# EcoJobs
+# by Auxilor
+#
+
 # Even if eco is set up to use a database, you can
 # force EcoJobs to save to local storage to disable
 # cross-server sync.
@@ -15,12 +20,15 @@ leaderboard:
   # You can disable the top leaderboard if you don't want it
   enabled: true
 
-  # Time in seconds for the lifetime of the leaderboard cache
-  cache-lifetime: 60
+  # The leaderboard is refreshed by eco, on the schedule set by the
+  # leaderboards: section of eco's own config.yml.
 
 # Worlds that EcoJobs should be disabled in
 disabled-in-worlds: []
 
+# XP only applies to jobs a player has actually joined. Granting XP for a job a player has
+# not joined - through the give_job_xp effect or the API - does nothing and logs a warning;
+# it does not silently unlock the job.
 jobs:
   limit: 3 # The most jobs a player can have at once.
   # You can set custom limits with the ecojobs.limit.<number> permission
@@ -28,14 +36,17 @@ jobs:
   reset-on-quit-relocks: false # If reset-on-quit puts a job that is not unlocked by default back to locked
 
 gui:
-  rows: 6
+
+  # The title of the jobs menu.
+  # Supports %page% and %max_page% placeholders.
+  title: "Jobs &7(&f%page%&7/&f%max_page%&7)"
 
   mask:
     # The way the mask works is by having a list of materials
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -68,7 +79,7 @@ gui:
     enabled: true
 
     # The item to show, as an item lookup. %player% is the player viewing the menu.
-    icon: player_head head:%player%
+    item: player_head head:%player%
 
     name: "&r%player%&f's Jobs:"
 
@@ -129,20 +140,35 @@ gui:
       category: MASTER
 
   prev-page:
-    item: arrow
-    name: "&fPrevious Page"
+    item:
+      active: arrow
+      inactive: gray_dye
+    name:
+      active: "&fPrevious Page"
+      inactive: "&7Previous Page"
     location:
       row: 6
       column: 4
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
 
   next-page:
-    item: arrow
-    name: "&fNext Page"
+    item:
+      active: arrow
+      inactive: gray_dye
+    name:
+      active: "&fNext Page"
+      inactive: "&7Next Page"
     location:
       row: 6
       column: 6
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+
+  page-change-sound:
+    enabled: true
+    sound: ui_button_click
+    pitch: 1
+    volume: 1
+    category: MASTER
 
   close:
     enabled: true
@@ -153,19 +179,22 @@ gui:
       column: 5
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
 
-  # Custom GUI slots; see here for a how-to: https://plugins.auxilor.io/all-plugins/custom-gui-slots
+  # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 level-gui:
-  rows: 6
-  title: "%job%"
+
+  # The title of the job level menu.
+  # Supports %job%, %page% and %max_page% placeholders.
+  # Can be overridden per-job with the job's own 'title' option.
+  title: "%job% &7(&f%page%&7/&f%max_page%&7)"
 
   mask:
     # The way the mask works is by having a list of materials
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -196,7 +225,7 @@ level-gui:
     level-as-amount: true
 
     prev-page:
-      material: arrow
+      item: arrow
       name: "&fPrevious Page"
       location:
         row: 6
@@ -204,16 +233,27 @@ level-gui:
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
 
     next-page:
-      material: arrow
-      name: "&fNext Page"
+      item:
+        active: arrow
+        inactive: gray_dye
+      name:
+        active: "&fNext Page"
+        inactive: "&7Next Page"
       location:
         row: 6
         column: 6
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
 
+    page-change-sound:
+      enabled: true
+      sound: ui_button_click
+      pitch: 1
+      volume: 1
+      category: MASTER
+
     close:
       enabled: true
-      material: barrier
+      item: barrier
       name: "&cClose"
       location:
         row: 6
@@ -248,11 +288,10 @@ level-gui:
         - "&fRewards:"
         - "%rewards%"
 
-  # Custom GUI slots; see here for a how-to: https://plugins.auxilor.io/all-plugins/custom-gui-slots
+  # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 leave-gui:
-  rows: 3
 
   title: "Confirm Leaving %job%"
 
@@ -261,7 +300,7 @@ leave-gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -297,7 +336,7 @@ leave-gui:
       column: 7
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
 
-  # Custom GUI slots; see here for a how-to: https://plugins.auxilor.io/all-plugins/custom-gui-slots
+  # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 level-up:

@@ -1,157 +1,187 @@
 package com.willfp.ecojobs
 
-import com.willfp.eco.core.bstats.EcoMetricsChart
-import com.willfp.eco.core.command.impl.PluginCommand
-import com.willfp.eco.core.leaderboard.Leaderboards
-import com.willfp.eco.core.leaderboard.registerCategoryTopPlaceholders
-import com.willfp.eco.core.placeholder.PlayerDynamicPlaceholder
-import com.willfp.eco.core.placeholder.PlayerPlaceholder
-import com.willfp.ecojobs.api.activeJobs
-import com.willfp.ecojobs.api.getActiveJobs
-import com.willfp.ecojobs.api.getJobLevel
-import com.willfp.ecojobs.api.getJobLimit
-import com.willfp.ecojobs.api.jobLimit
-import com.willfp.ecojobs.commands.CommandEcoJobs
-import com.willfp.ecojobs.commands.CommandJobs
-import com.willfp.ecojobs.jobs.JobCategories
-import com.willfp.ecojobs.jobs.JobLevelListener
-import com.willfp.ecojobs.jobs.Jobs
-import com.willfp.ecojobs.jobs.JobsGUI
-import com.willfp.ecojobs.jobs.PriceHandler
-import com.willfp.ecojobs.jobs.ResetOnQuitListener
-import com.willfp.ecojobs.libreforge.ConditionHasActiveJob
-import com.willfp.ecojobs.libreforge.ConditionHasJobLevel
-import com.willfp.ecojobs.libreforge.EffectGiveJobMoney
-import com.willfp.ecojobs.libreforge.EffectGiveJobXp
-import com.willfp.ecojobs.libreforge.EffectJobMoneyMultiplier
-import com.willfp.ecojobs.libreforge.EffectJobXpMultiplier
-import com.willfp.ecojobs.libreforge.FilterJob
-import com.willfp.ecojobs.libreforge.TriggerGainJobXp
-import com.willfp.ecojobs.libreforge.TriggerJoinJob
-import com.willfp.ecojobs.libreforge.TriggerLeaveJob
-import com.willfp.ecojobs.libreforge.TriggerLevelUpJob
-import com.willfp.libreforge.SimpleProvidedHolder
-import com.willfp.libreforge.conditions.Conditions
-import com.willfp.libreforge.effects.Effects
-import com.willfp.libreforge.filters.Filters
-import com.willfp.libreforge.loader.LibreforgePlugin
-import com.willfp.libreforge.loader.configs.ConfigCategory
-import com.willfp.libreforge.registerSpecificHolderProvider
-import com.willfp.libreforge.triggers.Triggers
-import java.util.regex.Pattern
+import com.willfp.ecojobs.api.EcoJobsApi
+import com.willfp.ecojobs.api.category.JobCategory as JobCategoryApi
+import com.willfp.ecojobs.api.job.Job as JobApi
+import com.willfp.ecojobs.categories.integration.CategoryCommands
+import com.willfp.ecojobs.categories.integration.CategoryLoader
+import com.willfp.ecojobs.categories.service.CategoryService
+import com.willfp.ecojobs.categories.service.JobCategory
+import com.willfp.ecojobs.commands.CommandServices
+import com.willfp.ecojobs.commands.ecoJobsCommand
+import com.willfp.ecojobs.commands.jobsCommand
+import com.willfp.ecojobs.core.api.EcoJobsServices
+import com.willfp.ecojobs.core.error.LoadReport
+import com.willfp.ecojobs.core.event.BukkitEventDispatcher
+import com.willfp.ecojobs.core.persistence.JobDataKeys
+import com.willfp.ecojobs.core.placeholders.PlaceholderRegistrar
+import com.willfp.ecojobs.core.registry.CategoryOptions
+import com.willfp.ecojobs.core.registry.ConfigDrivenRegistry
+import com.willfp.ecojobs.jobs.integration.JobHolders
+import com.willfp.ecojobs.jobs.integration.JobLevelling
+import com.willfp.ecojobs.jobs.integration.JobLimits
+import com.willfp.ecojobs.jobs.integration.JobLoader
+import com.willfp.ecojobs.jobs.integration.JobPlaceholders
+import com.willfp.ecojobs.jobs.integration.JobSettings
+import com.willfp.ecojobs.jobs.integration.LeaderboardRegistrar
+import com.willfp.ecojobs.jobs.integration.PriceListener
+import com.willfp.ecojobs.jobs.integration.ResetOnLeaveListener
+import com.willfp.ecojobs.jobs.service.Job
+import com.willfp.ecojobs.jobs.service.JobMembershipService
+import com.willfp.ecojobs.jobs.service.JobProgressService
+import com.willfp.ecojobs.jobs.service.JobService
+import com.willfp.ecojobs.jobs.service.JobStore
+import com.willfp.ecojobs.jobs.service.LeaderboardService
+import com.willfp.ecojobs.jobs.service.MembershipService
+import com.willfp.ecojobs.jobs.service.MoneyService
+import com.willfp.ecojobs.jobs.service.ProgressService
+import com.willfp.ecojobs.jobs.service.XpBindingService
+import com.willfp.ecojobs.jobs.ui.JobIcons
+import com.willfp.ecojobs.jobs.ui.JobLeaveMenus
+import com.willfp.ecojobs.jobs.ui.JobLevelMenus
+import com.willfp.ecojobs.api.menu.JobMenusManager
+import com.willfp.ecojobs.jobs.ui.JobText
+import com.willfp.ecojobs.jobs.ui.JobsMenus
+import com.willfp.ecojobs.jobs.ui.PlayerInfoIcon
+import com.willfp.ecojobs.libreforge.LibreforgeRegistrations
 import org.bukkit.entity.Player
 import org.bukkit.event.Listener
-import com.willfp.eco.util.formatEco
+import org.bukkit.plugin.ServicePriority
+import wiki.ecohub.config.category.NativeConfigCategory
+import wiki.ecohub.core.command.EcoCommand
+import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.modules.progression.xp.XpMultipliers
+import wiki.ecohub.provider.economy.ExternalEconomyService
+import wiki.ecohub.provider.metrics.EcoMetricsChart
+import wiki.ecohub.rules.holder.registerSpecificHolderProvider
 
-internal lateinit var plugin: EcoJobsPlugin
-    private set
+/** Composition root: wiring only. */
+class EcoJobsPlugin : EcoPlugin() {
+    private val report = LoadReport().apply { quiet = true }
+    private val keys = JobDataKeys(this)
+    private val settings = JobSettings(this)
+    private val store = JobStore(keys)
 
-private val limitPlaceholderPattern = Pattern.compile("limit_.+")
+    private val categoryRegistry = ConfigDrivenRegistry<JobCategory>(
+        id = "category",
+        directory = "categories",
+        displayName = "categories",
+        loader = CategoryLoader(),
+        report = report,
+        options = CategoryOptions(onBeforeReload = ::unregisterCategoryCommands)
+    )
+    private val jobCategories = CategoryService(categoryRegistry)
 
-private val inJobsPlaceholderPattern = Pattern.compile("in_jobs_.+")
+    private val jobRegistry = ConfigDrivenRegistry<Job>(
+        id = "job",
+        directory = "jobs",
+        displayName = "jobs",
+        loader = JobLoader(this, keys, store, jobCategories),
+        report = report,
+        options = CategoryOptions(onBeforeReload = ::unbindXp)
+    )
 
-class EcoJobsPlugin : LibreforgePlugin() {
-    init {
-        plugin = this
+    private val jobs = JobService(jobRegistry)
+    private val membership = MembershipService(
+        jobs = jobs,
+        store = store,
+        events = BukkitEventDispatcher,
+        limitOf = JobLimits(settings, jobCategories)::limit
+    )
+    private val progress = ProgressService(
+        store = store,
+        membership = membership,
+        events = BukkitEventDispatcher,
+        multiplierOf = { XpMultipliers.multiplierOf(it, this) },
+        logger = logger
+    )
+    private val money = MoneyService(membership, BukkitEventDispatcher) { player, amount ->
+        ExternalEconomyService.giveMoney(player, amount.toBigDecimal())
+    }
+    private val leaderboards = LeaderboardService { settings.leaderboardsEnabled }
+    private val levelling = JobLevelling(jobs, store, progress)
+    private val xpBindings = XpBindingService { job ->
+        levelling.accumulatorFor(this, job) { membership.isActive(it, job) }
     }
 
-    override fun loadConfigCategories(): List<ConfigCategory> {
-        return listOf(
-            JobCategories,
-            Jobs
-        )
-    }
+    private val text = JobText(this, store, progress, leaderboards, settings)
+    private val navigation = Navigation()
+    private val jobsMenus = JobsMenus(
+        plugin = this,
+        membership = membership,
+        icons = JobIcons(this, store, membership, text),
+        playerInfo = PlayerInfoIcon(membership, text),
+        navigation = navigation
+    )
+    private val levelMenus = JobLevelMenus(this, store, text, navigation)
+    private val leaveMenus = JobLeaveMenus(this, membership, text, navigation)
+    private val categoryCommands = CategoryCommands(this, navigation::openCategory)
+
+    private val commandServices = CommandServices(jobs, membership, progress, leaderboards, navigation)
+
+    private val placeholderRegistrar = PlaceholderRegistrar(this)
+    private val leaderboardRegistrar = LeaderboardRegistrar(this, jobs, store, leaderboards, settings)
+
+    override fun loadConfigCategories(): List<NativeConfigCategory> = listOf(
+        categoryRegistry,
+        jobRegistry
+    )
 
     override fun handleEnable() {
-        Conditions.register(ConditionHasJobLevel)
-        Conditions.register(ConditionHasActiveJob)
-        Effects.register(EffectJobXpMultiplier)
-        Effects.register(EffectJobMoneyMultiplier)
-        Effects.register(EffectGiveJobXp)
-        Effects.register(EffectGiveJobMoney)
-        Triggers.register(TriggerGainJobXp)
-        Triggers.register(TriggerLevelUpJob)
-        Triggers.register(TriggerJoinJob)
-        Triggers.register(TriggerLeaveJob)
-        Filters.register(FilterJob)
+        LibreforgeRegistrations(this, levelling, text, jobs, membership, money).register()
 
-        registerSpecificHolderProvider<Player> { player ->
-            if (isDisabledIn(player.world)) emptyList() else
-                player.activeJobs.map { it.getLevel(player.getJobLevel(it)) }.map {
-                    SimpleProvidedHolder(it)
-                }
-        }
+        registerSpecificHolderProvider<Player>(JobHolders(membership, store, ::isDisabledIn)::holders)
 
-        // Registered once for every job at once: the lookup resolves the ID when the
-        // placeholder is read, so a job added or renamed in a config needs nothing here.
-        // A disabled leaderboard is null, so its placeholders stay unresolved until enabled.
-        registerCategoryTopPlaceholders(
+        leaderboardRegistrar.registerTopPlaceholders()
+
+        server.servicesManager.register(
+            EcoJobsApi::class.java,
+            EcoJobsServices(
+                jobs = jobs,
+                categories = jobCategories,
+                membership = JobMembershipService(jobs, membership),
+                progress = JobProgressService(jobs, store, progress, money),
+                leaderboards = leaderboards,
+                menus = navigation
+            ),
             this,
-            this.langYml.getString("top.empty-position").formatEco(),
-            listOf("level", "amount")
-        ) { Jobs.getByID(it)?.leaderboard }
-
-        PlayerPlaceholder(
-            this,
-            "limit"
-        ) { it.jobLimit.toString() }.register()
-
-        PlayerPlaceholder(
-            this,
-            "in_jobs"
-        ) { it.getActiveJobs(null).size.toString() }.register()
-
-        PlayerDynamicPlaceholder(this, limitPlaceholderPattern) { args, player ->
-            JobCategories.getByID(args.removePrefix("limit_"))?.let { player.getJobLimit(it).toString() }
-        }.register()
-
-        PlayerDynamicPlaceholder(this, inJobsPlaceholderPattern) { args, player ->
-            JobCategories.getByID(args.removePrefix("in_jobs_"))?.let { player.getActiveJobs(it).size.toString() }
-        }.register()
-
-        PlayerPlaceholder(
-            this,
-            "total_job_level"
-        ) {
-            var level = 0
-            for (job in Jobs.values()) {
-                level += it.getJobLevel(job)
-            }
-            level.toString()
-        }.register()
+            ServicePriority.Normal
+        )
     }
 
     override fun handleReload() {
-        // Config categories are loaded in an onReload(START) task, so every Job already exists
-        // by the time this runs: unregister first, then re-register from the live jobs.
-        Leaderboards.unregisterAll(this)
+        leaderboardRegistrar.register()
+        xpBindings.bind(jobs.getJobs())
+        categoryCommands.register(jobCategories.getCategories())
+        jobsMenus.rebuild(jobCategories.getCategories())
+        levelMenus.rebuild(jobs.getJobs())
+        leaveMenus.rebuild(jobs.getJobs())
+        placeholderRegistrar.registerAll(
+            listOf(JobPlaceholders(jobs, jobCategories, store, membership, progress, leaderboards))
+        )
 
-        for (job in Jobs.values()) {
-            job.registerLeaderboard()
+        if (!report.quiet) {
+            logger.info(report.summary())
         }
-
-        Jobs.registerTally()
-
-        JobsGUI.update()
+        report.reset()
     }
 
-    override fun loadPluginCommands(): List<PluginCommand> {
-        return listOf(
-            CommandEcoJobs,
-            CommandJobs
-        )
+    override fun handleAfterLoad() {
+        report.quiet = false
     }
 
-    override fun loadListeners(): List<Listener> {
-        return listOf(
-            JobLevelListener,
-            ResetOnQuitListener,
-            PriceHandler
-        )
-    }
+    override fun loadPluginCommands(): List<EcoCommand> = listOf(
+        ecoJobsCommand(commandServices),
+        jobsCommand(commandServices)
+    )
+
+    override fun loadListeners(): List<Listener> = listOf(
+        ResetOnLeaveListener(jobs, progress, settings),
+        PriceListener(jobs)
+    )
 
     override fun getCustomCharts() = listOf(
-        EcoMetricsChart.SingleLine("total_jobs") { Jobs.values().size },
+        EcoMetricsChart.SingleLine("total_jobs") { jobRegistry.all().size },
         EcoMetricsChart.SingleLine("job_limit") { configYml.getInt("jobs.limit") },
         EcoMetricsChart.SimplePie("leaderboard_enabled") {
             if (configYml.getBool("leaderboard.enabled")) "enabled" else "disabled"
@@ -160,5 +190,30 @@ class EcoJobsPlugin : LibreforgePlugin() {
             if (configYml.getBool("jobs.prevent-levelling-while-afk")) "enabled" else "disabled"
         }
     )
-}
 
+    private fun unregisterCategoryCommands() {
+        categoryCommands.unregisterAll()
+    }
+
+    private fun unbindXp() {
+        xpBindings.unbindAll()
+    }
+
+    private inner class Navigation : JobMenusManager {
+        override fun openJobs(player: Player) {
+            jobsMenus.open(player)
+        }
+
+        override fun openCategory(player: Player, category: JobCategoryApi) {
+            jobCategories.getCategory(category.id)?.let { jobsMenus.open(player, it) }
+        }
+
+        override fun openLevels(player: Player, job: JobApi) {
+            jobs.loaded(job)?.let { levelMenus.open(player, it) }
+        }
+
+        override fun openLeave(player: Player, job: JobApi) {
+            jobs.loaded(job)?.let { leaveMenus.open(player, it) }
+        }
+    }
+}

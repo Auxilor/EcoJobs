@@ -1,15 +1,19 @@
 package com.willfp.ecojobs.libreforge
 
 import com.willfp.ecojobs.api.event.PlayerJobJoinEvent
-import com.willfp.ecojobs.api.getJobLevel
-import com.willfp.libreforge.toDispatcher
-import com.willfp.libreforge.triggers.Trigger
-import com.willfp.libreforge.triggers.TriggerData
-import com.willfp.libreforge.triggers.TriggerParameter
+import com.willfp.ecojobs.jobs.service.Job
+import com.willfp.ecojobs.jobs.service.JobService
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
+import wiki.ecohub.game.entity.toDispatcher
+import wiki.ecohub.rules.trigger.Trigger
+import wiki.ecohub.rules.trigger.TriggerData
+import wiki.ecohub.rules.trigger.TriggerParameter
 
-object TriggerJoinJob : Trigger("join_job") {
+class TriggerJoinJob(
+    private val jobs: JobService,
+    private val levelOf: (Player, Job) -> Int
+) : Trigger("join_job") {
     override val description = "Fires when the player joins a job."
 
     override val categories = setOf("player")
@@ -28,6 +32,7 @@ object TriggerJoinJob : Trigger("join_job") {
     @EventHandler(ignoreCancelled = true)
     fun handle(event: PlayerJobJoinEvent) {
         val player = event.player as? Player ?: return
+        val job = jobs.loaded(event.job) ?: return
 
         this.dispatch(
             player.toDispatcher(),
@@ -35,7 +40,7 @@ object TriggerJoinJob : Trigger("join_job") {
                 player = player,
                 location = player.location,
                 event = event,
-                value = player.getJobLevel(event.job).toDouble()
+                value = levelOf(player, job).toDouble()
             )
         )
     }

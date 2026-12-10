@@ -1,0 +1,160 @@
+# Turkish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#964B00&lEcoJobs&r &8» &r"
+  no-permission: "&cBunu yapmaya iznin yok!"
+  not-player: "&cBu komut yalnızca bir oyuncu tarafından kullanılabilir"
+  invalid-command: "&cBilinmeyen alt komut!"
+  reloaded: "%time%ms içinde yeniden yüklendi! %count% meslek yüklendi."
+
+  needs-player: "&cBir oyuncu belirtmelisin!"
+  gave-xp: "&f%player%&f adlı oyuncunun %job%&f mesleğine &a%xp% &fXP verdin!"
+  reset-xp: "&f%player%&f adlı oyuncunun %job%&f XP'sini sıfırladın!"
+  reset-all-players: "&fTüm oyuncuların %job%&f XP'sini sıfırladın!"
+  reset-all-jobs: "&f%player%&f adlı oyuncunun tüm mesleklerdeki XP'sini sıfırladın!"
+  reset-all-players-all-jobs: "&fTüm oyuncuların tüm mesleklerdeki XP'sini sıfırladın!"
+  needs-job: "&cBir meslek belirtmelisin!"
+  invalid-player: "&cGeçersiz oyuncu!"
+  invalid-job: "&cGeçersiz meslek!"
+  already-has-job: "&cOyuncu zaten bu mesleğe sahip!"
+  doesnt-have-job: "&cOyuncu bu mesleğe sahip değil!"
+  player-not-in-job: "&cOyuncu bu meslekte değil!"
+  unlocked-job: "&f%job%&f mesleği %player% için başarıyla açıldı!"
+  invalid-amount: "&cGeçersiz miktar!"
+  no-job: "&cBir mesleğin yok!"
+  joined-job: "&f%job%&f mesleğine katıldın!"
+  left-job: "&f%job%&f mesleğinden ayrıldın!"
+  job-already-joined: "&cBu mesleğe zaten sahipsin!"
+  cannot-join-job: "&cZaten çok fazla meslekte bulunuyorsun, lütfen birinden ayrıl!"
+  cant-leave-job: "&c%job%&f mesleğinden ayrılamazsın!"
+  dont-have-job: "&cBu mesleğin kilidini açmadın!"
+  not-in-job: "&cBu meslekte değilsin!"
+
+infinity: "∞"
+
+top-line-format: "%rank%. %player% - %level%"
+top:
+  empty-position: "&cYok"
+  format:
+    - "---- Meslek Sıralaması ----"
+    - "%lines%"
+
+configs:
+  config:
+    gui:
+      title: "Meslekler &7(&f%page%&7/&f%max_page%&7)"
+      player-info:
+        name: "&r%player%&f adlı oyuncunun meslekleri:"
+        no-jobs:
+          - ""
+          - "&cŞu anda aktif bir mesleğin yok"
+          - "&fAşağıdaki seçeneklerden birini seç!"
+          - ""
+          - "&fAynı anda en fazla &a%ecojobs_limit% &fmesleğin olabilir!"
+          - ""
+        has-jobs:
+          - ""
+          - "%jobs%"
+          - ""
+          - "&fKullanılan meslek yuvaları: &a%ecojobs_in_jobs%&8/&a%ecojobs_limit%"
+        job-line:
+          - " %job% &fSv. &a%level%"
+      job-icon:
+        name: "%job% &fSv. &a%level%"
+        lore:
+          - "%description%"
+          - "&f"
+          - "&fMeslek Ödülleri:"
+          - "%effects%"
+          - ""
+          - "&fİlerleme:"
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        active-lore:
+          - ""
+          - "&eSeviye ilerlemesini görmek için tıkla!"
+          - "&eBu meslekten ayrılmak için sağ tıkla!"
+        too-many-jobs-lore:
+          - ""
+          - "&cZaten çok fazla mesleğin var!"
+        join-lore:
+          - ""
+          - "&eBu mesleğe katılmak için tıkla!"
+      prev-page:
+        name:
+          active: "&fÖnceki Sayfa"
+          inactive: "&7Önceki Sayfa"
+      next-page:
+        name:
+          active: "&fSonraki Sayfa"
+          inactive: "&7Sonraki Sayfa"
+      close:
+        name: "&cKapat"
+    level-gui:
+      progression-slots:
+        prev-page:
+          name: "&fÖnceki Sayfa"
+        next-page:
+          name:
+            active: "&fSonraki Sayfa"
+            inactive: "&7Sonraki Sayfa"
+        close:
+          name: "&cKapat"
+        unlocked:
+          name: "%job% &fSv. &a%level%"
+          lore:
+            - "&f"
+            - "&fÖdüller:"
+            - "%rewards%"
+            - "&f"
+            - "&aAÇILDI"
+        in-progress:
+          name: "%job% &fSv. &a%level%"
+          lore:
+            - "&f"
+            - "&fÖdüller:"
+            - "%rewards%"
+            - "&f"
+            - "&fİlerleme:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        locked:
+          name: "%job% &fSv. &a%level%"
+          lore:
+            - "&f"
+            - "&fÖdüller:"
+            - "%rewards%"
+    leave-gui:
+      title: "%job% Mesleğinden Ayrıl?"
+      cancel:
+        name: "&eİptal"
+        lore:
+          - ""
+          - "&fMeslekler menüsüne dön"
+      confirm:
+        name: "&c%job% Mesleğinden Ayrıl"
+        lore:
+          - ""
+          - "&cEmin misin?"
+          - "%leave_lore%"
+    level-up:
+      message:
+        message:
+          - "&f"
+          - " &#964B00%job%&#964B00 mesleğinde &eSeviye %level%&#964B00 oldun!"
+          - "&f"
+          - " &#964B00&lÖDÜLLER:"
+          - " %level_up_messages%"
+          - "&f"
