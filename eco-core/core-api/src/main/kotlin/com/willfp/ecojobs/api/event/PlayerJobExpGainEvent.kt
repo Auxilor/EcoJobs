@@ -13,7 +13,9 @@ import org.bukkit.event.player.PlayerEvent
 open class PlayerJobExpGainEvent(
     who: Player,
     override val job: Job,
+    /** The XP to give. */
     var amount: Double,
+    /** True when [amount] skipped the XP multipliers. */
     val isMultiply: Boolean
 ) : PlayerEvent(who), Cancellable, JobEvent {
     private var cancelled = false
@@ -26,7 +28,9 @@ open class PlayerJobExpGainEvent(
 
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Holds the handler list. */
     companion object {
+        /** The handlers listening for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }

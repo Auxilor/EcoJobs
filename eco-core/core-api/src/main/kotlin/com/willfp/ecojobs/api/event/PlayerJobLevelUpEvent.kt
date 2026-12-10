@@ -9,11 +9,14 @@ import org.bukkit.event.player.PlayerEvent
 open class PlayerJobLevelUpEvent(
     who: Player,
     override val job: Job,
+    /** The level reached. */
     val level: Int
 ) : PlayerEvent(who), JobEvent {
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Holds the handler list. */
     companion object {
+        /** The handlers listening for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }

@@ -10,6 +10,7 @@ import org.bukkit.event.player.PlayerEvent
 class PlayerJobMoneyGainEvent(
     who: Player,
     override val job: Job,
+    /** The money to pay. */
     var amount: Double
 ) : PlayerEvent(who), Cancellable, JobEvent {
     private var cancelled = false
@@ -22,7 +23,9 @@ class PlayerJobMoneyGainEvent(
 
     override fun getHandlers() = handlerList
 
+    /** Holds the handler list. */
     companion object {
+        /** The handlers listening for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }

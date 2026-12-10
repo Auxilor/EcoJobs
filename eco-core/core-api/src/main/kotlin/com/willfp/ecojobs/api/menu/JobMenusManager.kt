@@ -4,6 +4,7 @@ import com.willfp.ecojobs.api.category.JobCategory
 import com.willfp.ecojobs.api.job.Job
 import org.bukkit.entity.Player
 
+/** Opens the job menus for players. */
 interface JobMenusManager {
     /** The jobs menu for jobs with no category, as `/jobs` opens. */
     fun openJobs(player: Player)

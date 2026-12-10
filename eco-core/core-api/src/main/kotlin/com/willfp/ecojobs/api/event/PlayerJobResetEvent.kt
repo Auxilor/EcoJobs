@@ -12,12 +12,15 @@ import org.bukkit.event.HandlerList
  */
 @Suppress("F010")
 class PlayerJobResetEvent(
+    /** The player. */
     val player: OfflinePlayer,
     override val job: Job
 ) : Event(!Bukkit.isPrimaryThread()), JobEvent {
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Holds the handler list. */
     companion object {
+        /** The handlers listening for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }

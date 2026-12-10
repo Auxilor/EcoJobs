@@ -8,6 +8,7 @@ import org.bukkit.event.HandlerList
 
 /** A player is about to leave a job. Cancelling keeps them in it. */
 class PlayerJobLeaveEvent(
+    /** The player. */
     val player: OfflinePlayer,
     override val job: Job
 ) : Event(), Cancellable, JobEvent {
@@ -21,7 +22,9 @@ class PlayerJobLeaveEvent(
 
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Holds the handler list. */
     companion object {
+        /** The handlers listening for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }

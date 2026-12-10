@@ -8,6 +8,7 @@ import com.willfp.ecojobs.api.menu.JobMenusManager
 import com.willfp.ecojobs.api.progress.JobProgressManager
 import org.bukkit.Bukkit
 
+/** The EcoJobs API, registered with Bukkit's services manager while EcoJobs is enabled. */
 interface EcoJobsApi {
     /** Every job. */
     val jobs: JobsManager
@@ -27,7 +28,14 @@ interface EcoJobsApi {
     /** Opening the job menus: `/jobs` and each category's command. */
     val menus: JobMenusManager
 
+    /** Looks up the registered API. */
     companion object {
+        /**
+         * Gets the API from Bukkit's services manager.
+         *
+         * @return The API.
+         * @throws IllegalStateException When EcoJobs is not enabled.
+         */
         @JvmStatic
         fun get(): EcoJobsApi =
             Bukkit.getServicesManager().load(EcoJobsApi::class.java) ?: error("EcoJobs is not enabled")

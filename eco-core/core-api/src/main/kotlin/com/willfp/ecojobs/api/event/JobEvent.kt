@@ -4,5 +4,6 @@ import com.willfp.ecojobs.api.job.Job
 
 /** An event about one job. */
 interface JobEvent {
+    /** The job. */
     val job: Job
 }

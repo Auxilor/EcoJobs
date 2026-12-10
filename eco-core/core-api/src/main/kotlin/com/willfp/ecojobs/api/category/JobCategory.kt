@@ -1,6 +1,8 @@
 package com.willfp.ecojobs.api.category
 
+/** A job category, loaded from a file in the `categories` folder. */
 interface JobCategory {
+    /** The ID, taken from the file name. */
     val id: String
 
     /** The display name, formatted. */

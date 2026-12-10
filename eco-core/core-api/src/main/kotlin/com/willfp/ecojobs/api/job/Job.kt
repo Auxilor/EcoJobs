@@ -1,6 +1,8 @@
 package com.willfp.ecojobs.api.job
 
+/** A job, loaded from a file in the `jobs` folder. */
 interface Job {
+    /** The ID, taken from the file name. */
     val id: String
 
     /** The display name, formatted. */

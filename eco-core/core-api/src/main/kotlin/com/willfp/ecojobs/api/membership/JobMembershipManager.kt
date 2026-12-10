@@ -9,6 +9,7 @@ interface JobMembershipManager {
     /** If [job] is unlocked: level 1 or above. */
     fun hasJob(player: OfflinePlayer, job: Job): Boolean
 
+    /** If [player] has joined [job]. */
     fun isActive(player: OfflinePlayer, job: Job): Boolean
 
     /** Every job [player] has joined. */
