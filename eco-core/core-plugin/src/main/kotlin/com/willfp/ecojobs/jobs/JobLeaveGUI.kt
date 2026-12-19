@@ -17,7 +17,7 @@ class JobLeaveGUI(
     job: Job
 ) {
     private val menu = menu(plugin.configYml.getInt("leave-gui.rows")) {
-        title = (job.title ?: plugin.configYml.getString("leave-gui.title"))
+        title = plugin.configYml.getString("leave-gui.title")
             .replace("%job%", job.name)
             .formatEco()
 
