@@ -1,0 +1,52 @@
+# English text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#964B00&lEcoJobs&r &8» &r"
+  no-permission: "&cYou don't have permission to do this!"
+  not-player: "&cThis command must be run by a player"
+  invalid-command: "&cUnknown subcommand!"
+  reloaded: "Reloaded in %time%ms! Loaded %count% jobs."
+
+  needs-player: "&cYou must specify a player!"
+  gave-xp: "&fYou have given &a%xp% &fXP to %player%&f's %job%&f!"
+  reset-xp: "&fYou have reset %player%&f's %job%&f XP!"
+  reset-all-players: "&fYou have reset all players' %job%&f XP!"
+  reset-all-jobs: "&fYou have reset %player%&f's XP for all jobs!"
+  reset-all-players-all-jobs: "&fYou have reset all players' XP for all jobs!"
+  needs-job: "&cYou must specify a job!"
+  invalid-player: "&cInvalid player!"
+  invalid-job: "&cInvalid job!"
+  already-has-job: "&cPlayer already has this job!"
+  doesnt-have-job: "&cPlayer doesn't have this job!"
+  player-not-in-job: "&cPlayer is not in this job!"
+  unlocked-job: "&fSuccessfully unlocked the %job%&f job for %player%!"
+  invalid-amount: "&cInvalid amount!"
+  no-job: "&cYou don't have a job!"
+  joined-job: "&fYou have joined the %job%&f job!"
+  left-job: "&fYou have left the %job%&f job!"
+  job-already-joined: "&cYou already have this job!"
+  cannot-join-job: "&cYou are already in too many jobs, please leave one!"
+  cant-leave-job: "&cYou can't leave the %job%&f job!"
+  dont-have-job: "&cYou don't have this job unlocked!"
+  not-in-job: "&cYou are not in this job!"
+
+infinity: "∞"
+
+top-line-format: "%rank%. %player% - %level%"
+top:
+  empty-position: "&cN/A"
+  format:
+    - "---- Jobs Leaderboard ----"
+    - "%lines%"

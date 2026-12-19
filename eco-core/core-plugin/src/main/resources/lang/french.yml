@@ -1,0 +1,160 @@
+# French text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#964B00&lEcoJobs&r &8» &r"
+  no-permission: "&cTu n'as pas la permission de faire ça !"
+  not-player: "&cCette commande doit être exécutée par un joueur"
+  invalid-command: "&cSous-commande inconnue !"
+  reloaded: "Rechargé en %time%ms ! %count% métiers chargés."
+
+  needs-player: "&cTu dois indiquer un joueur !"
+  gave-xp: "&fTu as donné &a%xp% &fXP au métier %job%&f de %player%&f !"
+  reset-xp: "&fTu as réinitialisé l'XP de %player%&f en %job%&f !"
+  reset-all-players: "&fTu as réinitialisé l'XP de tous les joueurs en %job%&f !"
+  reset-all-jobs: "&fTu as réinitialisé l'XP de %player%&f dans tous les métiers !"
+  reset-all-players-all-jobs: "&fTu as réinitialisé l'XP de tous les joueurs dans tous les métiers !"
+  needs-job: "&cTu dois indiquer un métier !"
+  invalid-player: "&cJoueur invalide !"
+  invalid-job: "&cMétier invalide !"
+  already-has-job: "&cCe joueur a déjà ce métier !"
+  doesnt-have-job: "&cCe joueur n'a pas ce métier !"
+  player-not-in-job: "&cCe joueur n'exerce pas ce métier !"
+  unlocked-job: "&fMétier %job%&f débloqué pour %player% !"
+  invalid-amount: "&cQuantité invalide !"
+  no-job: "&cTu n'as pas de métier !"
+  joined-job: "&fTu as rejoint le métier %job%&f !"
+  left-job: "&fTu as quitté le métier %job%&f !"
+  job-already-joined: "&cTu as déjà ce métier !"
+  cannot-join-job: "&cTu as déjà trop de métiers, quittes-en un !"
+  cant-leave-job: "&cTu ne peux pas quitter le métier %job%&f !"
+  dont-have-job: "&cTu n'as pas débloqué ce métier !"
+  not-in-job: "&cTu n'exerces pas ce métier !"
+
+infinity: "∞"
+
+top-line-format: "%rank%. %player% - %level%"
+top:
+  empty-position: "&cN/A"
+  format:
+    - "---- Classement des métiers ----"
+    - "%lines%"
+
+configs:
+  config:
+    gui:
+      title: "Métiers &7(&f%page%&7/&f%max_page%&7)"
+      player-info:
+        name: "&fMétiers de &r%player%&f :"
+        no-jobs:
+          - ""
+          - "&cTu n'as actuellement aucun métier actif"
+          - "&fChoisis-en un ci-dessous !"
+          - ""
+          - "&fTu peux avoir jusqu'à &a%ecojobs_limit% &fmétiers à la fois !"
+          - ""
+        has-jobs:
+          - ""
+          - "%jobs%"
+          - ""
+          - "&fEmplacements de métier utilisés : &a%ecojobs_in_jobs%&8/&a%ecojobs_limit%"
+        job-line:
+          - " %job% &fNiv. &a%level%"
+      job-icon:
+        name: "%job% &fNiv. &a%level%"
+        lore:
+          - "%description%"
+          - "&f"
+          - "&fRécompenses du métier :"
+          - "%effects%"
+          - ""
+          - "&fProgression :"
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        active-lore:
+          - ""
+          - "&eClique pour voir la progression des niveaux !"
+          - "&eClic droit pour quitter ce métier !"
+        too-many-jobs-lore:
+          - ""
+          - "&cTu as déjà trop de métiers !"
+        join-lore:
+          - ""
+          - "&eClique pour rejoindre ce métier !"
+      prev-page:
+        name:
+          active: "&fPage précédente"
+          inactive: "&7Page précédente"
+      next-page:
+        name:
+          active: "&fPage suivante"
+          inactive: "&7Page suivante"
+      close:
+        name: "&cFermer"
+    level-gui:
+      progression-slots:
+        prev-page:
+          name: "&fPage précédente"
+        next-page:
+          name:
+            active: "&fPage suivante"
+            inactive: "&7Page suivante"
+        close:
+          name: "&cFermer"
+        unlocked:
+          name: "%job% &fNiv. &a%level%"
+          lore:
+            - "&f"
+            - "&fRécompenses :"
+            - "%rewards%"
+            - "&f"
+            - "&aDÉBLOQUÉ"
+        in-progress:
+          name: "%job% &fNiv. &a%level%"
+          lore:
+            - "&f"
+            - "&fRécompenses :"
+            - "%rewards%"
+            - "&f"
+            - "&fProgression :"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        locked:
+          name: "%job% &fNiv. &a%level%"
+          lore:
+            - "&f"
+            - "&fRécompenses :"
+            - "%rewards%"
+    leave-gui:
+      title: "Confirmer : quitter %job%"
+      cancel:
+        name: "&eAnnuler"
+        lore:
+          - ""
+          - "&fRetour au menu des métiers"
+      confirm:
+        name: "&cQuitter %job%"
+        lore:
+          - ""
+          - "&cTu es sûr ?"
+          - "%leave_lore%"
+    level-up:
+      message:
+        message:
+          - "&f"
+          - " &#964B00Tu as fait passer %job%&#964B00 au &eniveau %level%&#964B00 !"
+          - "&f"
+          - " &#964B00&lRÉCOMPENSES :"
+          - " %level_up_messages%"
+          - "&f"
