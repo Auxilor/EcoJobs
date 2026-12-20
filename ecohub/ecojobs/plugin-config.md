@@ -3,32 +3,38 @@ title: "Plugin Config"
 sidebar_position: 5
 ---
 
+The main settings for EcoJobs live in `config.yml`, found at `/plugins/EcoJobs/config.yml`. It controls job limits, leaderboards and every GUI. Edit the file and run `/ecojobs reload` to apply your changes.
+
 ## Default config.yml
 
 ```yaml
-# Even if eco is set up to use a database, you can
-# force EcoJobs to save to local storage to disable
-# cross-server sync.
 use-local-storage: false
 
 leaderboard:
-  # You can disable the top leaderboard if you don't want it
+  # You can disable the top leaderboard if you don't want it.
   enabled: true
 
-  # Time in seconds for the lifetime of the leaderboard cache
-  cache-lifetime: 60
+  # The leaderboard is refreshed by eco, on the schedule set by the
+  # leaderboards: section of eco's own config.yml.
 
-# Worlds that EcoJobs should be disabled in
+# Worlds that EcoJobs should be disabled in.
 disabled-in-worlds: []
 
+# XP only applies to jobs a player has actually joined. Granting XP for a job a player has
+# not joined - through the give_job_xp effect or the API - does nothing and logs a warning;
+# it does not silently unlock the job.
 jobs:
   limit: 3 # The most jobs a player can have at once.
-  # You can set custom limits with the ecojobs.limit.<number> permission
-  prevent-levelling-while-afk: true # If the player is AFK then don't give xp
-  reset-on-quit-relocks: false # If reset-on-quit puts a job that is not unlocked by default back to locked
+  # You can set custom limits with the ecojobs.limit.<number> permission.
+  prevent-levelling-while-afk: true # If the player is AFK then don't give xp.
+  reset-on-quit-relocks: false # If reset-on-quit puts a job that is not unlocked by default back to locked.
 
 gui:
   rows: 6
+
+  # The title of the jobs menu.
+  # Supports %page% and %max_page% placeholders.
+  title: "Jobs &7(&f%page%&7/&f%max_page%&7)"
 
   mask:
     # The way the mask works is by having a list of materials
@@ -62,7 +68,7 @@ gui:
   player-info:
     row: 1
     column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     # Set to false to hide the player info icon.
     enabled: true
@@ -101,7 +107,7 @@ gui:
       - "&8» &e%percentage_progress%%"
       - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
 
-    # %join_price% and %leave_price% are also available as placeholders
+    # %join_price% and %leave_price% are also available as placeholders.
 
     # The click that opens the leave menu on an active job: left, right, shift-left or shift-right.
     # The other plain click opens the level progression. Bedrock (Geyser) players cannot right-click in menus.
@@ -129,20 +135,27 @@ gui:
       category: MASTER
 
   prev-page:
-    item: arrow
-    name: "&fPrevious Page"
+    item: arrow name:"&fPrevious Page"
+    item-inactive: gray_dye name:"&7Previous Page"
     location:
       row: 6
       column: 4
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
   next-page:
-    item: arrow
-    name: "&fNext Page"
+    item: arrow name:"&fNext Page"
+    item-inactive: gray_dye name:"&7Next Page"
     location:
       row: 6
       column: 6
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
+
+  page-change-sound:
+    enabled: true
+    sound: ui_button_click
+    pitch: 1
+    volume: 1
+    category: MASTER
 
   close:
     enabled: true
@@ -151,14 +164,18 @@ gui:
     location:
       row: 6
       column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
-  # Custom GUI slots; see here for a how-to: https://plugins.auxilor.io/all-plugins/custom-gui-slots
+  # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 level-gui:
   rows: 6
-  title: "%job%"
+
+  # The title of the job level menu.
+  # Supports %job%, %page% and %max_page% placeholders.
+  # Can be overridden per-job with the job's own 'title' option.
+  title: "%job% &7(&f%page%&7/&f%max_page%&7)"
 
   mask:
     # The way the mask works is by having a list of materials
@@ -192,24 +209,30 @@ level-gui:
       - "00000000p"
       - "00000000q"
 
-    # If the amount of the item should be the level
+    # If the amount of the item should be the level.
     level-as-amount: true
 
     prev-page:
-      material: arrow
-      name: "&fPrevious Page"
+      item: arrow name:"&fPrevious Page"
       location:
         row: 6
         column: 4
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     next-page:
-      material: arrow
-      name: "&fNext Page"
+      item: arrow name:"&fNext Page"
+      item-inactive: gray_dye name:"&7Next Page"
       location:
         row: 6
         column: 6
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
+
+    page-change-sound:
+      enabled: true
+      sound: ui_button_click
+      pitch: 1
+      volume: 1
+      category: MASTER
 
     close:
       enabled: true
@@ -218,7 +241,7 @@ level-gui:
       location:
         row: 6
         column: 5
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     unlocked:
       item: lime_stained_glass_pane
@@ -248,7 +271,7 @@ level-gui:
         - "&fRewards:"
         - "%rewards%"
 
-  # Custom GUI slots; see here for a how-to: https://plugins.auxilor.io/all-plugins/custom-gui-slots
+  # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 leave-gui:
@@ -283,7 +306,7 @@ leave-gui:
     location:
       row: 2
       column: 3
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
   confirm:
     item: player_head texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTRiZDlhNDViOTY4MWNlYTViMjhjNzBmNzVhNjk1NmIxZjU5NGZlYzg0MGI5NjA3Nzk4ZmIxZTcwNzc2NDQzMCJ9fX0=
@@ -295,9 +318,9 @@ leave-gui:
     location:
       row: 2
       column: 7
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
-  # Custom GUI slots; see here for a how-to: https://plugins.auxilor.io/all-plugins/custom-gui-slots
+  # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 level-up:
@@ -317,3 +340,10 @@ level-up:
     volume: 0.8
     category: PLAYER
 ```
+
+<hr/>
+
+## Where to go next
+
+- **Make a job:** [How to make a Job](how-to-make-a-custom-job).
+- **Permissions:** the limit and multiplier permissions are in [Commands and Permissions](commands-and-permissions).
