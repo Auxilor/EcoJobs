@@ -78,13 +78,6 @@ gui:
     ...
 ```
 
-## Internal placeholders
-
-| Placeholder | Description |
-| --- | --- |
-| `%ecojobs_limit_<category>%` | The most jobs in the category the player can have active at once |
-| `%ecojobs_in_jobs_<category>%` | The jobs in the category the player has active |
-
 :::tip Troubleshooting
 - **Category command does nothing?** Check that `command` is set and does not clash with another plugin's command, then reload.
 - **A job still shows in `/jobs`?** Its `category` must match the category's file name exactly.
