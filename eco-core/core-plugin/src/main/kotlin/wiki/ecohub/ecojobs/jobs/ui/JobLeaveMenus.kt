@@ -37,7 +37,7 @@ class JobLeaveMenus(
 
     private fun build(job: Job): Menu = menu(plugin.configYml.getGUIRows("leave-gui")) {
         setTitle(
-            (job.title ?: plugin.configYml.getString("leave-gui.title"))
+            plugin.configYml.getString("leave-gui.title")
                 .replace(oldValue = "%job%", newValue = job.name)
                 .formatEco()
         )
