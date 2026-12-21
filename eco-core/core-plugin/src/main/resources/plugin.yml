@@ -38,6 +38,7 @@ permissions:
       ecojobs.command.join: true
       ecojobs.command.leave: true
       ecojobs.command.reset: true
+      ecojobs.command.top: true
 
   ecojobs.command.reload:
     description: Allows reloading the config
@@ -62,6 +63,9 @@ permissions:
     default: true
   ecojobs.command.leave:
     description: Allows the use of /jobs leave.
+    default: true
+  ecojobs.command.top:
+    description: Allows the use of /jobs top.
     default: true
 
   ecojobs.xpmultiplier.50percent:
