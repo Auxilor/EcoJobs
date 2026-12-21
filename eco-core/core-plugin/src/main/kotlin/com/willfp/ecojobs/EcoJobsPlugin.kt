@@ -14,6 +14,7 @@ import com.willfp.ecojobs.api.jobLimit
 import com.willfp.ecojobs.commands.CommandEcoJobs
 import com.willfp.ecojobs.commands.CommandJobs
 import com.willfp.ecojobs.jobs.JobCategories
+import com.willfp.ecojobs.jobs.JobExperienceBar
 import com.willfp.ecojobs.jobs.JobLevelListener
 import com.willfp.ecojobs.jobs.Jobs
 import com.willfp.ecojobs.jobs.JobsGUI
@@ -133,6 +134,7 @@ class EcoJobsPlugin : LibreforgePlugin() {
         Jobs.registerTally()
 
         JobsGUI.update()
+        JobExperienceBar.reload()
     }
 
     override fun loadPluginCommands(): List<PluginCommand> {
@@ -145,6 +147,7 @@ class EcoJobsPlugin : LibreforgePlugin() {
     override fun loadListeners(): List<Listener> {
         return listOf(
             JobLevelListener,
+            JobExperienceBar,
             ResetOnQuitListener,
             PriceHandler
         )
