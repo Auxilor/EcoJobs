@@ -21,7 +21,6 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import java.util.logging.Logger
 
-@Suppress("F010")
 class ProgressServiceTest {
     private val player = mockk<Player>()
     private val miner = job("miner")
@@ -33,7 +32,7 @@ class ProgressServiceTest {
     @BeforeEach
     fun mainThread() {
         mockkStatic(Bukkit::class)
-        every { Bukkit.isPrimaryThread() } returns true
+        every { Bukkit.getServer() } returns mockk { every { isPrimaryThread } returns true }
     }
 
     @AfterEach

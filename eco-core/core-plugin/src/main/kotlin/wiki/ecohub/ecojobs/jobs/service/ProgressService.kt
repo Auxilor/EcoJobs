@@ -1,8 +1,10 @@
 package wiki.ecohub.ecojobs.jobs.service
 
+import wiki.ecohub.core.platform.isTickThread
 import wiki.ecohub.ecojobs.api.event.PlayerJobResetEvent
 import wiki.ecohub.ecojobs.core.event.EventDispatcher
 import wiki.ecohub.ecojobs.jobs.model.isGrantableAmount
+import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
 import wiki.ecohub.modules.progression.curve.LevelProgression
@@ -83,7 +85,7 @@ class ProgressService(
     fun reset(player: OfflinePlayer, job: Job, relock: Boolean = true) {
         store.setLevel(player, job.keys, if (relock && !job.isUnlockedByDefault) 0 else 1)
         store.setXp(player, job.keys, 0.0)
-        events.dispatch(PlayerJobResetEvent(player, job))
+        events.dispatch(PlayerJobResetEvent(player, job, isAsync = !Bukkit.getServer().isTickThread()))
     }
 
     private fun isGrantable(amount: Double, job: Job): Boolean {
