@@ -7,7 +7,7 @@ import wiki.ecohub.ecojobs.jobs.service.LeaderboardService
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboard
 import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboards
-import wiki.ecohub.modules.leaderboards.placeholder.registerCategoryTopPlaceholders
+import wiki.ecohub.modules.leaderboards.placeholder.registerCategoryPlaceholders
 import wiki.ecohub.modules.leaderboards.placeholder.registerStandardPlaceholders
 
 /**
@@ -35,7 +35,7 @@ class LeaderboardRegistrar(
 
     /** `%ecojobs_top_<job>_<n>_<level|amount>%`, which resolve the job when read. */
     fun registerTopPlaceholders() {
-        registerCategoryTopPlaceholders(plugin, settings.emptyPosition, listOf("level", "amount")) { id ->
+        registerCategoryPlaceholders(plugin, settings.emptyPosition, listOf("level", "amount")) { id ->
             jobs.getJob(id)?.let(leaderboards::boardOf)
         }
     }

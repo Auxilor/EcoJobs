@@ -75,7 +75,7 @@ class JobsMenus(
                     setSlot(
                         row = location.row,
                         column = location.column,
-                        slot = slot { player, _ -> playerInfo.icon(gui, categoryId, player) }
+                        slot = slot(provider = { player, _ -> playerInfo.icon(gui, categoryId, player) })
                     )
                 }
             }
