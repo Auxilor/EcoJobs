@@ -147,7 +147,6 @@ class EcoJobsPlugin : LibreforgePlugin() {
     override fun loadListeners(): List<Listener> {
         return listOf(
             JobLevelListener,
-            JobExperienceBar,
             ResetOnQuitListener,
             PriceHandler
         )
