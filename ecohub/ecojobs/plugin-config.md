@@ -363,7 +363,7 @@ Set `exp-bar.enabled: true` to show job progress and level on the vanilla experi
 
 | Mode | What it does |
 |---|---|
-| `permanent` | Always shows the job. Players see their real experience until they gain job XP for the first time, and after they leave the job. |
+| `permanent` | Always shows the job. Players see their real experience while they do not have the job. If `job` is empty, they also see it until they gain job XP for the first time. |
 | `temporary` | Shows the job for `duration` after each job XP gain, then goes back to real experience. |
 
 This is display only, so real experience and levels never change. Players see their real level while an enchanting table or anvil is open, because those menus use it for costs.
