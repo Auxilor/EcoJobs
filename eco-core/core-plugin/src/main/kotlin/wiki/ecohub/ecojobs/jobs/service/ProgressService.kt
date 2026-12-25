@@ -9,6 +9,7 @@ import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
 import wiki.ecohub.modules.progression.curve.LevelProgression
 import wiki.ecohub.modules.progression.curve.StopReason
+import java.util.concurrent.ConcurrentHashMap
 import java.util.logging.Logger
 
 /** Players' XP and levels in jobs: gaining XP, levelling up and resetting. */
@@ -19,6 +20,8 @@ class ProgressService(
     private val multiplierOf: (Player) -> Double,
     private val logger: Logger
 ) {
+    private val warnedInactiveJobs = ConcurrentHashMap.newKeySet<String>()
+
     /** Progress to the next level, from 0 to 1. */
     fun progress(player: OfflinePlayer, job: Job): Double {
         val level = store.level(player, job.keys)
@@ -40,7 +43,9 @@ class ProgressService(
     fun giveXp(player: Player, job: Job, experience: Double, withMultipliers: Boolean = true) {
         val amount = if (withMultipliers) experience * multiplierOf(player) else experience
 
-        if (membership.isActive(player, job) && isGrantable(amount, job)) {
+        if (!membership.isActive(player, job)) {
+            warnInactive(job)
+        } else if (isGrantable(amount, job)) {
             val event = JobXpGainEvent(player, job, amount, !withMultipliers)
 
             if (events.dispatch(event)) {
@@ -86,6 +91,12 @@ class ProgressService(
         store.setLevel(player, job.keys, if (relock && !job.isUnlockedByDefault) 0 else 1)
         store.setXp(player, job.keys, 0.0)
         events.dispatch(PlayerJobResetEvent(player, job, isAsync = !Bukkit.getServer().isTickThread()))
+    }
+
+    private fun warnInactive(job: Job) {
+        if (warnedInactiveJobs.add(job.id)) {
+            logger.warning("Gave no xp in job ${job.id} to a player who has not joined it")
+        }
     }
 
     private fun isGrantable(amount: Double, job: Job): Boolean {
