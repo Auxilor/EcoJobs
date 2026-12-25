@@ -31,6 +31,7 @@ class JobText(
         val level = forceLevel ?: currentLevel
 
         return lore
+            .flatMap { expand(it, job, level) }
             .map { line ->
                 ProgressionPlaceholders.inject(
                     text = line.replaceEach(
@@ -47,7 +48,6 @@ class JobText(
                     value = level
                 )
             }
-            .flatMap { expand(it, job, level) }
             .formatEco(player)
     }
 
