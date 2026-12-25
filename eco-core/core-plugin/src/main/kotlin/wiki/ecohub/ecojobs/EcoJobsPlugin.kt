@@ -36,6 +36,7 @@ import wiki.ecohub.ecojobs.jobs.service.MembershipService
 import wiki.ecohub.ecojobs.jobs.service.MoneyService
 import wiki.ecohub.ecojobs.jobs.service.ProgressService
 import wiki.ecohub.ecojobs.jobs.service.XpBindingService
+import wiki.ecohub.ecojobs.jobs.ui.JobExperienceBar
 import wiki.ecohub.ecojobs.jobs.ui.JobIcons
 import wiki.ecohub.ecojobs.jobs.ui.JobLeaveMenus
 import wiki.ecohub.ecojobs.jobs.ui.JobLevelMenus
@@ -93,8 +94,10 @@ class EcoJobsPlugin : EcoPlugin() {
         membership = membership,
         events = BukkitEventDispatcher,
         multiplierOf = { XpMultipliers.multiplierOf(it, this) },
-        logger = logger
+        logger = logger,
+        onGain = ::showJobXp
     )
+    private val experienceBar = JobExperienceBar(this, jobs, membership, store, progress)
     private val money = MoneyService(membership, BukkitEventDispatcher) { player, amount ->
         ExternalEconomyService.giveMoney(player, amount.toBigDecimal())
     }
@@ -156,6 +159,7 @@ class EcoJobsPlugin : EcoPlugin() {
         jobsMenus.rebuild(jobCategories.getCategories())
         levelMenus.rebuild(jobs.getJobs())
         leaveMenus.rebuild(jobs.getJobs())
+        experienceBar.reload()
         placeholderRegistrar.registerAll(
             listOf(JobPlaceholders(jobs, jobCategories, store, membership, progress, leaderboards))
         )
@@ -197,6 +201,10 @@ class EcoJobsPlugin : EcoPlugin() {
 
     private fun unbindXp() {
         xpBindings.unbindAll()
+    }
+
+    private fun showJobXp(player: Player, job: Job) {
+        experienceBar.onGain(player, job)
     }
 
     private inner class Navigation : JobMenusManager {

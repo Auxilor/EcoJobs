@@ -18,7 +18,8 @@ class ProgressService(
     private val membership: MembershipService,
     private val events: EventDispatcher,
     private val multiplierOf: (Player) -> Double,
-    private val logger: Logger
+    private val logger: Logger,
+    private val onGain: (Player, Job) -> Unit = { _, _ -> }
 ) {
     private val warnedInactiveJobs = ConcurrentHashMap.newKeySet<String>()
 
@@ -73,6 +74,7 @@ class ProgressService(
         }
 
         store.setXp(player, job.keys, change.newXp)
+        onGain(player, job)
 
         change.levelsGained?.let { gained ->
             store.setLevel(player, job.keys, change.newLevel)
