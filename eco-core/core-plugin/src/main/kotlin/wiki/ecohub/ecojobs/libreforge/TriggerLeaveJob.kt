@@ -21,6 +21,7 @@ class TriggerLeaveJob(
     override val parameters = setOf(
         TriggerParameter.PLAYER,
         TriggerParameter.LOCATION,
+        TriggerParameter.EVENT,
         TriggerParameter.VALUE
     )
 
@@ -38,6 +39,7 @@ class TriggerLeaveJob(
             TriggerData(
                 player = player,
                 location = player.location,
+                event = event,
                 value = levelOf(player, job).toDouble()
             )
         )

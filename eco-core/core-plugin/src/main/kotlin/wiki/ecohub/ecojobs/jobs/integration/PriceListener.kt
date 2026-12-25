@@ -35,11 +35,17 @@ class PriceListener(private val jobs: JobService) : Listener {
         val player = event.player as? Player ?: return
         val job = jobs.loaded(event.job) ?: return
 
-        if (job.rules.leavePrice.canAfford(player)) {
-            job.rules.leavePrice.pay(player)
-            job.effects.leave?.trigger(player.toDispatcher())
-        } else {
+        if (!job.rules.leavePrice.canAfford(player)) {
             event.isCancelled = true
         }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    fun onLeaveComplete(event: PlayerJobLeaveEvent) {
+        val player = event.player as? Player ?: return
+        val job = jobs.loaded(event.job) ?: return
+
+        job.rules.leavePrice.pay(player)
+        job.effects.leave?.trigger(player.toDispatcher())
     }
 }
