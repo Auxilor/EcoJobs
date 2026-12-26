@@ -3,7 +3,7 @@ title: "Plugin Config"
 sidebar_position: 5
 ---
 
-The main settings for EcoJobs live in `config.yml`, found at `/plugins/EcoJobs/config.yml`. It controls job limits, leaderboards and every GUI. Edit the file and run `/ecojobs reload` to apply your changes.
+The main settings for EcoJobs live in `config.yml`, found at `/plugins/EcoJobs/config.yml`. It controls job limits, leaderboards, the experience bar and every GUI. Edit the file and run `/ecojobs reload` to apply your changes.
 
 ## Default config.yml
 
@@ -30,7 +30,6 @@ jobs:
   reset-on-quit-relocks: false # If reset-on-quit puts a job that is not unlocked by default back to locked.
 
 gui:
-  rows: 6
 
   # The title of the jobs menu.
   # Supports %page% and %max_page% placeholders.
@@ -41,7 +40,7 @@ gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -74,7 +73,7 @@ gui:
     enabled: true
 
     # The item to show, as an item lookup. %player% is the player viewing the menu.
-    icon: player_head head:%player%
+    item: player_head head:%player%
 
     name: "&r%player%&f's Jobs:"
 
@@ -135,16 +134,24 @@ gui:
       category: MASTER
 
   prev-page:
-    item: arrow name:"&fPrevious Page"
-    item-inactive: gray_dye name:"&7Previous Page"
+    item:
+      active: arrow
+      inactive: gray_dye
+    name:
+      active: "&fPrevious Page"
+      inactive: "&7Previous Page"
     location:
       row: 6
       column: 4
     locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
   next-page:
-    item: arrow name:"&fNext Page"
-    item-inactive: gray_dye name:"&7Next Page"
+    item:
+      active: arrow
+      inactive: gray_dye
+    name:
+      active: "&fNext Page"
+      inactive: "&7Next Page"
     location:
       row: 6
       column: 6
@@ -170,7 +177,6 @@ gui:
   custom-slots: [ ]
 
 level-gui:
-  rows: 6
 
   # The title of the job level menu.
   # Supports %job%, %page% and %max_page% placeholders.
@@ -182,7 +188,7 @@ level-gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -213,15 +219,20 @@ level-gui:
     level-as-amount: true
 
     prev-page:
-      item: arrow name:"&fPrevious Page"
+      item: arrow
+      name: "&fPrevious Page"
       location:
         row: 6
         column: 4
       locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     next-page:
-      item: arrow name:"&fNext Page"
-      item-inactive: gray_dye name:"&7Next Page"
+      item:
+        active: arrow
+        inactive: gray_dye
+      name:
+        active: "&fNext Page"
+        inactive: "&7Next Page"
       location:
         row: 6
         column: 6
@@ -236,7 +247,7 @@ level-gui:
 
     close:
       enabled: true
-      material: barrier
+      item: barrier
       name: "&cClose"
       location:
         row: 6
@@ -275,7 +286,6 @@ level-gui:
   custom-slots: [ ]
 
 leave-gui:
-  rows: 3
 
   title: "Confirm Leaving %job%"
 
@@ -284,7 +294,7 @@ leave-gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -323,6 +333,22 @@ leave-gui:
   # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
+# Show job progress and level on the vanilla experience bar.
+# This is display only: real experience and levels are not changed.
+exp-bar:
+  # If the experience bar should be overridden.
+  enabled: false
+  # permanent: always show the job.
+  # temporary: show the job for a short time after gaining job xp.
+  mode: temporary
+  # How long the job is shown for in temporary mode (in milliseconds).
+  duration: 2500
+  # The ID of the only job to show, leave empty to show the last job xp was gained in.
+  # It only shows while the player has the job active.
+  job: ""
+  # The priority against experience bars from other plugins. The highest priority active bar is shown.
+  priority: 40
+
 level-up:
   message:
     enabled: true
@@ -340,6 +366,23 @@ level-up:
     volume: 0.8
     category: PLAYER
 ```
+
+## Showing jobs on the experience bar
+
+Set `exp-bar.enabled: true` to show job progress and level on the vanilla experience bar. The bar shows the job the player last gained XP in, while they still have that job. Set `job` to a job ID, such as `miner`, to show only that job.
+
+| Mode | What it does |
+|---|---|
+| `permanent` | Always shows the job. Players see their real experience while they do not have the job. If `job` is empty, they also see it until they gain job XP for the first time. |
+| `temporary` | Shows the job for `duration` after each job XP gain, then goes back to real experience. |
+
+This is display only, so real experience and levels never change. Players see their real level while an enchanting table or anvil is open, because those menus use it for costs.
+
+If EcoSkills or EcoPets also use the experience bar, the one with the highest `priority` shows. A permanent bar hides every bar with a lower priority, so give a temporary bar the higher number.
+
+:::warning
+While the job shows, it also hides experience bar values sent by other plugins, such as countdowns.
+:::
 
 <hr/>
 
