@@ -15,6 +15,7 @@ import com.willfp.ecojobs.api.event.PlayerJobLevelUpEvent
 import com.willfp.ecojobs.api.event.PlayerJobMoneyGainEvent
 import com.willfp.ecojobs.jobs.Job
 import com.willfp.ecojobs.jobs.JobCategory
+import com.willfp.ecojobs.jobs.JobExperienceBar
 import com.willfp.ecojobs.jobs.Jobs
 import com.willfp.ecojobs.jobs.getNumericalPermission
 import com.willfp.ecojobs.jobs.jobExperienceMultiplier
@@ -252,6 +253,7 @@ fun Player.giveExactJobExperience(job: Job, experience: Double) {
     }
 
     this.setJobXP(job, change.newXp)
+    JobExperienceBar.onGain(this, job)
 
     val gained = change.levelsGained ?: return
 
