@@ -1,8 +1,13 @@
 package wiki.ecohub.ecojobs
 
+import org.bukkit.entity.Player
+import org.bukkit.event.Listener
+import org.bukkit.plugin.ServicePriority
+import wiki.ecohub.config.category.NativeConfigCategory
+import wiki.ecohub.core.command.EcoCommand
+import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.ecojobs.api.EcoJobsApi
-import wiki.ecohub.ecojobs.api.category.JobCategory as JobCategoryApi
-import wiki.ecohub.ecojobs.api.job.Job as JobApi
+import wiki.ecohub.ecojobs.api.menu.JobMenusManager
 import wiki.ecohub.ecojobs.categories.integration.CategoryCommands
 import wiki.ecohub.ecojobs.categories.integration.CategoryLoader
 import wiki.ecohub.ecojobs.categories.service.CategoryService
@@ -17,6 +22,7 @@ import wiki.ecohub.ecojobs.core.persistence.JobDataKeys
 import wiki.ecohub.ecojobs.core.placeholders.PlaceholderRegistrar
 import wiki.ecohub.ecojobs.core.registry.CategoryOptions
 import wiki.ecohub.ecojobs.core.registry.ConfigDrivenRegistry
+import wiki.ecohub.ecojobs.effectssystem.EffectsSystemRegistrations
 import wiki.ecohub.ecojobs.jobs.integration.JobHolders
 import wiki.ecohub.ecojobs.jobs.integration.JobLevelling
 import wiki.ecohub.ecojobs.jobs.integration.JobLimits
@@ -40,21 +46,15 @@ import wiki.ecohub.ecojobs.jobs.ui.JobExperienceBar
 import wiki.ecohub.ecojobs.jobs.ui.JobIcons
 import wiki.ecohub.ecojobs.jobs.ui.JobLeaveMenus
 import wiki.ecohub.ecojobs.jobs.ui.JobLevelMenus
-import wiki.ecohub.ecojobs.api.menu.JobMenusManager
 import wiki.ecohub.ecojobs.jobs.ui.JobText
 import wiki.ecohub.ecojobs.jobs.ui.JobsMenus
 import wiki.ecohub.ecojobs.jobs.ui.PlayerInfoIcon
-import wiki.ecohub.ecojobs.libreforge.LibreforgeRegistrations
-import org.bukkit.entity.Player
-import org.bukkit.event.Listener
-import org.bukkit.plugin.ServicePriority
-import wiki.ecohub.config.category.NativeConfigCategory
-import wiki.ecohub.core.command.EcoCommand
-import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.modules.progression.xp.XpMultipliers
 import wiki.ecohub.provider.economy.ExternalEconomyService
 import wiki.ecohub.provider.metrics.EcoMetricsChart
 import wiki.ecohub.rules.holder.registerSpecificHolderProvider
+import wiki.ecohub.ecojobs.api.category.JobCategory as JobCategoryApi
+import wiki.ecohub.ecojobs.api.job.Job as JobApi
 
 /** Composition root: wiring only. */
 class EcoJobsPlugin : EcoPlugin() {
@@ -131,7 +131,7 @@ class EcoJobsPlugin : EcoPlugin() {
     )
 
     override fun handleEnable() {
-        LibreforgeRegistrations(this, levelling, text, jobs, membership, money).register()
+        EffectsSystemRegistrations(this, levelling, text, jobs, membership, money).register()
 
         registerSpecificHolderProvider<Player>(JobHolders(membership, store, ::isDisabledIn)::holders)
 

@@ -202,7 +202,7 @@ To react to a job level-up from an effect somewhere else, use the `level_up_job`
 `effects` and `conditions` are the core of the job: they run while the player has it.
 
 :::danger Effects are their own system
-Effects, conditions, filters, mutators and triggers are configured by the shared libreforge system:
+Effects, conditions, filters, mutators and triggers are configured by the shared effects system:
 
 - [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect)
 - [Configuring an Effect Chain](https://ecohub.wiki/wiki/eco/configuring-a-chain)
