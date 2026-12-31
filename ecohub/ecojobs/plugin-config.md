@@ -30,7 +30,6 @@ jobs:
   reset-on-quit-relocks: false # If reset-on-quit puts a job that is not unlocked by default back to locked.
 
 gui:
-  rows: 6
 
   # The title of the jobs menu.
   # Supports %page% and %max_page% placeholders.
@@ -41,7 +40,7 @@ gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -74,7 +73,7 @@ gui:
     enabled: true
 
     # The item to show, as an item lookup. %player% is the player viewing the menu.
-    icon: player_head head:%player%
+    item: player_head head:%player%
 
     name: "&r%player%&f's Jobs:"
 
@@ -135,16 +134,24 @@ gui:
       category: MASTER
 
   prev-page:
-    item: arrow name:"&fPrevious Page"
-    item-inactive: gray_dye name:"&7Previous Page"
+    item:
+      active: arrow
+      inactive: gray_dye
+    name:
+      active: "&fPrevious Page"
+      inactive: "&7Previous Page"
     location:
       row: 6
       column: 4
     locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
   next-page:
-    item: arrow name:"&fNext Page"
-    item-inactive: gray_dye name:"&7Next Page"
+    item:
+      active: arrow
+      inactive: gray_dye
+    name:
+      active: "&fNext Page"
+      inactive: "&7Next Page"
     location:
       row: 6
       column: 6
@@ -170,7 +177,6 @@ gui:
   custom-slots: [ ]
 
 level-gui:
-  rows: 6
 
   # The title of the job level menu.
   # Supports %job%, %page% and %max_page% placeholders.
@@ -182,7 +188,7 @@ level-gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -213,15 +219,20 @@ level-gui:
     level-as-amount: true
 
     prev-page:
-      item: arrow name:"&fPrevious Page"
+      item: arrow
+      name: "&fPrevious Page"
       location:
         row: 6
         column: 4
       locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     next-page:
-      item: arrow name:"&fNext Page"
-      item-inactive: gray_dye name:"&7Next Page"
+      item:
+        active: arrow
+        inactive: gray_dye
+      name:
+        active: "&fNext Page"
+        inactive: "&7Next Page"
       location:
         row: 6
         column: 6
@@ -236,7 +247,7 @@ level-gui:
 
     close:
       enabled: true
-      material: barrier
+      item: barrier
       name: "&cClose"
       location:
         row: 6
@@ -275,7 +286,6 @@ level-gui:
   custom-slots: [ ]
 
 leave-gui:
-  rows: 3
 
   title: "Confirm Leaving %job%"
 
@@ -284,7 +294,7 @@ leave-gui:
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
