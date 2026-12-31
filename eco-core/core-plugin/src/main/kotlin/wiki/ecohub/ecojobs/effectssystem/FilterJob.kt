@@ -1,9 +1,9 @@
-package wiki.ecohub.ecojobs.libreforge
+package wiki.ecohub.ecojobs.effectssystem
 
-import wiki.ecohub.ecojobs.api.event.JobEvent
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecojobs.api.event.JobEvent
 import wiki.ecohub.rules.filter.Filter
 import wiki.ecohub.rules.trigger.TriggerData
 

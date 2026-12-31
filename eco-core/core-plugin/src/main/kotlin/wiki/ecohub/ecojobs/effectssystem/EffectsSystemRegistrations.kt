@@ -1,18 +1,18 @@
-package wiki.ecohub.ecojobs.libreforge
+package wiki.ecohub.ecojobs.effectssystem
 
+import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.ecojobs.jobs.integration.JobLevelling
 import wiki.ecohub.ecojobs.jobs.service.JobService
 import wiki.ecohub.ecojobs.jobs.service.MembershipService
 import wiki.ecohub.ecojobs.jobs.service.MoneyService
 import wiki.ecohub.ecojobs.jobs.ui.JobText
-import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.rules.condition.Conditions
 import wiki.ecohub.rules.effect.Effects
 import wiki.ecohub.rules.filter.Filters
 import wiki.ecohub.rules.trigger.Triggers
 
-/** Every libreforge node EcoJobs adds. */
-class LibreforgeRegistrations(
+/** Every effects system node EcoJobs adds. */
+class EffectsSystemRegistrations(
     private val plugin: EcoPlugin,
     private val levelling: JobLevelling,
     private val text: JobText,

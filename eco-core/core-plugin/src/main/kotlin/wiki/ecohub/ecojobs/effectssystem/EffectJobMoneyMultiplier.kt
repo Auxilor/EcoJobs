@@ -1,11 +1,11 @@
-package wiki.ecohub.ecojobs.libreforge
+package wiki.ecohub.ecojobs.effectssystem
 
-import wiki.ecohub.ecojobs.api.event.PlayerJobMoneyGainEvent
-import wiki.ecohub.ecojobs.jobs.service.Job
-import wiki.ecohub.ecojobs.jobs.service.JobService
 import org.bukkit.event.EventHandler
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.arguments
+import wiki.ecohub.ecojobs.api.event.PlayerJobMoneyGainEvent
+import wiki.ecohub.ecojobs.jobs.service.Job
+import wiki.ecohub.ecojobs.jobs.service.JobService
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.rules.effect.MultiMultiplierEffect
 
