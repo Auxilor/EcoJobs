@@ -173,7 +173,7 @@ gui:
       column: 5
     locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
-  # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots. See here for a how-to: https://ecohub.wiki/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 level-gui:
@@ -282,7 +282,7 @@ level-gui:
         - "&fRewards:"
         - "%rewards%"
 
-  # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots. See here for a how-to: https://ecohub.wiki/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 leave-gui:
@@ -330,7 +330,7 @@ leave-gui:
       column: 7
     locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
-  # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots. See here for a how-to: https://ecohub.wiki/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 # Show job progress and level on the vanilla experience bar.

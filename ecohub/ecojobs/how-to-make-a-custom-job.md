@@ -134,7 +134,7 @@ unlocked-by-default: true
 reset-on-quit: false
 ```
 
-`icon` uses the [Item Lookup System](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system). A job with a `category` shows in that category's GUI and counts towards its limit instead of `jobs.limit`, see [How to make a Job Category](how-to-make-a-job-category).
+`icon` uses the [Item Lookup System](https://ecohub.wiki/wiki/eco/the-item-lookup-system-the-item-lookup-system). A job with a `category` shows in that category's GUI and counts towards its limit instead of `jobs.limit`, see [How to make a Job Category](how-to-make-a-job-category).
 
 With `reset-on-quit: true`, leaving the job resets its progress. Set `jobs.reset-on-quit-relocks: true` in [Plugin Config](plugin-config) to also lock a job that is not unlocked by default again.
 
@@ -150,7 +150,7 @@ join-price:
 leave-price: 20000
 ```
 
-`join-price` and `leave-price` use the [Price Lookup System](https://hub.auxilor.io/wiki/eco/the-price-lookup-system). A plain number, such as `leave-price: 20000`, is an amount of money.
+`join-price` and `leave-price` use the [Price Lookup System](https://ecohub.wiki/wiki/eco/the-price-lookup-system). A plain number, such as `leave-price: 20000`, is an amount of money.
 
 `join-effects` and `leave-effects` run once when the player joins or leaves. `join-lore` and `leave-lore` are shown in the GUI as `%join_lore%` and `%leave_lore%`.
 
@@ -172,7 +172,7 @@ level-xp-requirements:
   - 200
 ```
 
-`xp-formula` uses [Math](https://hub.auxilor.io/wiki/eco/math) expressions.
+`xp-formula` uses [Math](https://ecohub.wiki/wiki/eco/math) expressions.
 
 `xp-gain-methods` take a `trigger`, a `multiplier` or a `value`, and optional `conditions`, `filters` and `args`. `multiplier` multiplies the trigger's own value, and `value` gives a fixed amount. Use one or the other: an entry with both does not load. `args` takes effect arguments such as `chance` or `every`.
 
@@ -204,8 +204,8 @@ To react to a job level-up from an effect somewhere else, use the `level_up_job`
 :::danger Effects are their own system
 Effects, conditions, filters, mutators and triggers are configured by the shared libreforge system:
 
-- [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect)
-- [Configuring an Effect Chain](https://hub.auxilor.io/wiki/libreforge/configuring-a-chain)
+- [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect)
+- [Configuring an Effect Chain](https://ecohub.wiki/wiki/eco/configuring-a-chain)
 :::
 
 ## Internal placeholders
